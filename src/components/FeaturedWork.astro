@@ -24,7 +24,7 @@ function view(s: (typeof stories)[number]) {
   if (s.kind === 'experience') {
     const d = (s.entry as Experience).data;
     return {
-      kicker: d.organisation,
+      kicker: tr(d.organisation, lang),
       headline: tr(d.headline ?? d.role, lang),
       text: tr(d.overview, lang),
       metric: d.metrics[0],

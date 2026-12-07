@@ -23,7 +23,7 @@ const experiences = await getExperiences();
           <span class="xp-num">{pad(i + 1)}</span>
           <span class="xp-dates">{formatRange(e.data.startDate, e.data.endDate, lang)}</span>
           <span class="xp-main">
-            <OrgMark name={e.data.organisation} logo={e.data.logo} />
+            <OrgMark name={tr(e.data.organisation, lang)} logo={e.data.logo} />
             <span class="xp-role">{tr(e.data.role, lang)}</span>
             {detailed && <span class="xp-opening">{tr(e.data.opening, lang)}</span>}
             {detailed && <span class="xp-overview">{tr(e.data.overview, lang)}</span>}

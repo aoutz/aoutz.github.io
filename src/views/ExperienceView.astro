@@ -42,13 +42,13 @@ const description = tr(d.overview, lang);
 <BaseLayout
   lang={lang}
   path={path}
-  title={`${d.organisation} — ${tr(d.role, lang)} — Zyad Aoutir`}
+  title={`${tr(d.organisation, lang)} — ${tr(d.role, lang)} — Zyad Aoutir`}
   description={description}
   type="article"
   jsonLd={breadcrumbSchema(lang, [
     { name: t('nav.home'), path: '/' },
     { name: t('nav.experience'), path: '/experience/' },
-    { name: d.organisation, path },
+    { name: tr(d.organisation, lang), path },
   ])}
 >
   <DetailHero
@@ -67,7 +67,7 @@ const description = tr(d.overview, lang);
       ...(d.website ? [{ label: t('exp.website'), value: new URL(d.website.url).hostname.replace(/^www\./, ''), href: d.website.url }] : []),
     ]}
   >
-    <OrgMark slot="above" name={d.organisation} logo={d.logo} size="large" />
+    <OrgMark slot="above" name={tr(d.organisation, lang)} logo={d.logo} size="large" />
   </DetailHero>
 
   <section class="opening surface-white">
@@ -138,7 +138,7 @@ const description = tr(d.overview, lang);
         )
       }
       <Block index={num()} title={t('evidence.title')} id="evidence">
-        <Evidence lang={lang} subject={d.organisation} website={d.website} documents={d.documents} referenceOnRequest={d.references.availableOnRequest} />
+        <Evidence lang={lang} subject={tr(d.organisation, lang)} website={d.website} documents={d.documents} referenceOnRequest={d.references.availableOnRequest} />
       </Block>
       {
         related.length > 0 && (
@@ -155,14 +155,14 @@ const description = tr(d.overview, lang);
       {prev ? (
         <a class="pager-link" href={localizePath(experienceHref(prev.id), lang)}>
           <span class="label">← {t('exp.previous')}</span>
-          <span class="pager-title serif">{prev.data.organisation}</span>
+          <span class="pager-title serif">{tr(prev.data.organisation, lang)}</span>
         </a>
       ) : <span />}
       <a class="arrow-link pager-all" href={localizePath('/experience/', lang)}>{t('exp.all')}</a>
       {next ? (
         <a class="pager-link pager-next" href={localizePath(experienceHref(next.id), lang)}>
           <span class="label">{t('exp.next')} →</span>
-          <span class="pager-title serif">{next.data.organisation}</span>
+          <span class="pager-title serif">{tr(next.data.organisation, lang)}</span>
         </a>
       ) : <span />}
     </div>

@@ -215,7 +215,7 @@ const num = () => pad(++n);
               lang={lang}
               items={relatedExperiences.map((e) => ({
                 href: experienceHref(e.id),
-                title: e.data.organisation,
+                title: tr(e.data.organisation, lang),
                 meta: `${tr(e.data.role, lang)} · ${formatRange(e.data.startDate, e.data.endDate, lang)}`,
               }))}
             />

@@ -173,7 +173,7 @@ const experiences = defineCollection({
     featuredOrder: z.number().default(99),
     headline: localized.optional(),
 
-    organisation: z.string(),
+    organisation: localized,
     organisationShort: z.string().optional(),
     organisationDetail: localized.optional(),
     role: localized,

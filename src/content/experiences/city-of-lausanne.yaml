@@ -7,7 +7,7 @@ headline:
   en: Fixing the data of a 42-vehicle municipal fleet.
   fr: Fiabiliser les données d’une flotte municipale de 42 véhicules.
 
-organisation: City of Lausanne
+organisation: { en: City of Lausanne, fr: Ville de Lausanne }
 organisationShort: Lausanne
 organisationDetail:
   en: Urban Cleanliness Service, Directorate of Finance and Mobility
