@@ -6,22 +6,22 @@
 /*  Tokens                                                              */
 /* ------------------------------------------------------------------ */
 :root {
-  --navy: #2b2420;
-  --blue-dark: #8a3d20;
-  --blue: #a84b28;
-  --blue-muted: #e2b48f;
-  --blue-light: #f1e4d6;
-  --off: #fbf7f1;
+  --navy: #0e1a2b;
+  --blue-dark: #1d3f8f;
+  --blue: #2f5fd0;
+  --blue-muted: #8ec5ff;
+  --blue-light: #e7eefb;
+  --off: #f7f9fc;
   --white: #ffffff;
 
   /* Semantic colours — redefined on dark surfaces */
   --bg: var(--off);
   --ink: var(--navy);
-  --ink-2: #5b4d43;
-  --ink-3: #6e6056;
+  --ink-2: #3a4a60;
+  --ink-3: #56657b;
   --accent: var(--blue);
-  --line: rgb(43 36 32 / 0.14);
-  --line-strong: rgb(43 36 32 / 0.34);
+  --line: rgb(14 26 43 / 0.14);
+  --line-strong: rgb(14 26 43 / 0.34);
   --focus: var(--blue);
   --panel: var(--white);
 
@@ -188,18 +188,18 @@ p {
 }
 .surface-light {
   background: var(--blue-light);
-  --ink-3: #5b4d43;
-  --line: rgb(43 36 32 / 0.16);
+  --ink-3: #3a4a60;
+  --line: rgb(14 26 43 / 0.16);
   --panel: var(--white);
 }
 .surface-navy,
 .surface-dark {
   --ink: #ffffff;
-  --ink-2: #eadfd3;
+  --ink-2: #c8d5e8;
   --ink-3: var(--blue-muted);
   --accent: var(--blue-muted);
-  --line: rgb(241 228 214 / 0.16);
-  --line-strong: rgb(241 228 214 / 0.4);
+  --line: rgb(231 238 251 / 0.16);
+  --line-strong: rgb(231 238 251 / 0.4);
   --focus: var(--blue-muted);
   --panel: rgb(255 255 255 / 0.04);
   color: var(--ink);
