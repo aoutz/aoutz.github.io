@@ -16,8 +16,8 @@ export const profile = {
     fr: 'Informatique à l’EPFL · Ingénierie · IA · Transformation des entreprises',
   },
   introduction: {
-    en: 'MSc Computer Science student at EPFL with more than two years of professional experience, from startups to large organisations. Creative, agile, flexible and resilient, I combine cybersecurity, networking and AI literacy to automate processes and make better use of data. I am looking for projects where technology concretely changes how people work and produces visible results.',
-    fr: 'Étudiant en Master d’informatique à l’EPFL, avec plus de 2 ans d’expérience professionnelle, de la startup aux grandes structures. Créatif, agile, flexible et résilient, j’associe cybersécurité, réseaux et maîtrise des usages de l’IA (AI literacy) pour automatiser les processus et valoriser les données. Je recherche des projets où la technologie transforme concrètement les usages et produit des résultats visibles.',
+    en: 'MSc Computer Science student at EPFL with more than two years of professional experience, from startups to large organisations. Creative, agile, flexible and resilient, I combine cybersecurity, networking and AI literacy to automate processes and make better use of data. I am looking for an internship where technology concretely changes how people work and produces visible results.',
+    fr: 'Étudiant en Master d’informatique à l’EPFL, avec plus de 2 ans d’expérience professionnelle, de la startup aux grandes structures. Créatif, agile, flexible et résilient, j’associe cybersécurité, réseaux et maîtrise des usages de l’IA (AI literacy) pour automatiser les processus et valoriser les données. Je recherche un stage où la technologie transforme concrètement les usages et produit des résultats visibles.',
   },
 
   /**
