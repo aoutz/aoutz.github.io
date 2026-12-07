@@ -41,7 +41,7 @@ outcome:
   fr: Le projet a obtenu la note de 6/6.
 
 technologies: [Java, Real-time systems, OpenStreetMap, Gradle, JUnit]
-skills: [software-architecture, algorithms, testing-validation, data-visualisation]
+skills: [software-architecture, algorithms, lang-java, data-visualisation]
 relatedProjects: [android-service-marketplace, low-latency-image-store]
 
 # Media you can add later: screenshots, map demonstration, documentation.

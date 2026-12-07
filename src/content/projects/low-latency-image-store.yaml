@@ -32,7 +32,7 @@ approach:
     fr: J’ai mesuré le débit, la latence et la fiabilité sous charge avec curl, wrk et ab.
 
 technologies: [C, gcc, Makefile, gdb, Valgrind, curl, wrk, ab]
-skills: [operating-systems, debugging-performance, testing-validation]
+skills: [operating-systems, debugging-performance, lang-c]
 relatedProjects: [decentralized-p2p-networking, compiler-runtime-semantics]
 
 # Media you can add later: benchmark charts, architecture diagram.

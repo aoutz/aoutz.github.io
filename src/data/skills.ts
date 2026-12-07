@@ -8,24 +8,24 @@ export const domains = [
     id: 'engineering',
     label: { en: 'Engineering foundations', fr: 'Fondamentaux de l’ingénierie' },
     summary: {
-      en: 'Architecture, algorithms, operating systems, networks and concurrency.',
-      fr: 'Architecture, algorithmique, systèmes d’exploitation, réseaux et concurrence.',
+      en: 'Architecture, algorithms, operating systems, networks, concurrency, and the languages C, Go, Java and Kotlin.',
+      fr: 'Architecture, algorithmique, systèmes d’exploitation, réseaux, concurrence, et les langages C, Go, Java et Kotlin.',
     },
   },
   {
     id: 'security',
     label: { en: 'Cybersecurity & reliability', fr: 'Cybersécurité et fiabilité' },
     summary: {
-      en: 'Secure design, authentication, network diagnostics, data protection and testing.',
-      fr: 'Conception sécurisée, authentification, diagnostic réseau, protection des données et tests.',
+      en: 'Secure design, authentication, network diagnostics and data protection.',
+      fr: 'Conception sécurisée, authentification, diagnostic réseau et protection des données.',
     },
   },
   {
     id: 'ai',
     label: { en: 'Applied AI & automation', fr: 'IA appliquée et automatisation' },
     summary: {
-      en: 'Machine learning models, LLM agents, automated workflows and how to evaluate them.',
-      fr: 'Modèles d’apprentissage automatique, agents LLM, processus automatisés et leur évaluation.',
+      en: 'Machine learning, LLMs, AI agents, agentic workflows and how to evaluate them.',
+      fr: 'Apprentissage automatique, LLM, agents IA, workflows agentiques et leur évaluation.',
     },
   },
   {

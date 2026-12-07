@@ -37,7 +37,7 @@ approach:
     fr: J’ai ajouté des vérifications à l’exécution dans la machine virtuelle pour garantir qu’une promesse n’est évaluée qu’une fois.
 
 technologies: [Compiler construction, Desugaring, CPS transformation, Runtime semantics, Virtual machines, Testing]
-skills: [software-architecture, algorithms, testing-validation]
+skills: [software-architecture, algorithms]
 relatedProjects: [low-latency-image-store]
 
 # Media you can add later: compiler pipeline diagram, approved technical report.

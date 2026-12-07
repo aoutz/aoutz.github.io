@@ -59,7 +59,7 @@ metrics:
     label: { en: "user journeys, customer and provider", fr: "parcours, client et prestataire" }
 
 technologies: [Kotlin, Jetpack Compose, Firebase Authentication, Firestore, Cloud Functions, FCM, Gemini Vision]
-skills: [software-architecture, authentication, multimodal-ai, apis, user-needs]
+skills: [lang-kotlin, software-architecture, authentication, multimodal-ai, apis, user-needs]
 relatedProjects: [adsb-aircraft-tracking]
 
 diagrams:

@@ -58,6 +58,34 @@
     en: Tracing a fault to its cause, whether it sits in memory, a cable or a request under load.
     fr: Remonter une panne jusqu’à sa cause, qu’elle se trouve dans la mémoire, un câble ou une requête sous charge.
 
+- id: lang-c
+  domain: engineering
+  label: C
+  description:
+    en: Systems programming close to memory and processes, on Linux.
+    fr: Programmation système au plus près de la mémoire et des processus, sous Linux.
+
+- id: lang-go
+  domain: engineering
+  label: Go
+  description:
+    en: Concurrent network services and peer-to-peer protocols.
+    fr: Services réseau concurrents et protocoles pair-à-pair.
+
+- id: lang-java
+  domain: engineering
+  label: Java
+  description:
+    en: Object-oriented applications with real-time data, built with Gradle and JUnit.
+    fr: Applications orientées objet traitant des données en temps réel, avec Gradle et JUnit.
+
+- id: lang-kotlin
+  domain: engineering
+  label: Kotlin
+  description:
+    en: Android apps with Jetpack Compose and Firebase.
+    fr: Applications Android avec Jetpack Compose et Firebase.
+
 # ---------------------------------------------------------------- Cybersecurity & reliability
 - id: secure-design
   domain: security
@@ -95,12 +123,6 @@
     en: Handling personal and operational data within the rules of the organisation I work for.
     fr: Traiter les données personnelles et opérationnelles dans le respect des règles de l’organisation pour laquelle je travaille.
 
-- id: testing-validation
-  domain: security
-  label: { en: "Testing & validation", fr: Tests et validation }
-  description:
-    en: Checking that a system does what it should, with unit tests, load tests and comparisons against reference data.
-    fr: Vérifier qu’un système fait ce qu’il doit, avec des tests unitaires, des tests de charge et des comparaisons avec des données de référence.
 
 # ---------------------------------------------------------------- Applied AI & automation
 - id: machine-learning
@@ -112,7 +134,7 @@
 
 - id: model-evaluation
   domain: ai
-  label: { en: Model evaluation, fr: Évaluation de modèles }
+  label: { en: AI & model evaluation, fr: Évaluation des IA et des modèles }
   description:
     en: Measuring what a model really does, and stating the conditions under which the numbers hold.
     fr: Mesurer ce qu’un modèle fait réellement, et préciser dans quelles conditions les chiffres sont valables.
@@ -138,9 +160,23 @@
     en: Using AI coding tools to move faster while reviewing and testing what they produce.
     fr: Utiliser des outils de code basés sur l’IA pour aller plus vite, en relisant et en testant ce qu’ils produisent.
 
+- id: llms
+  domain: ai
+  label: { en: Large language models (LLMs), fr: Grands modèles de langage (LLM) }
+  description:
+    en: Adapting and fine-tuning open LLMs for a task, for example Apertus-8B with LoRA.
+    fr: Adapter et affiner des LLM ouverts pour une tâche, par exemple Apertus-8B avec LoRA.
+
+- id: agentic-workflows
+  domain: ai
+  label: { en: Agentic workflows, fr: Workflows agentiques }
+  description:
+    en: Chaining AI agents, tools and checks into multi-step flows that act on real data.
+    fr: Enchaîner agents IA, outils et contrôles dans des processus en plusieurs étapes qui agissent sur des données réelles.
+
 - id: llm-agents
   domain: ai
-  label: { en: LLM-agent prototyping, fr: Prototypage d’agents LLM }
+  label: { en: AI agents (LLM), fr: Agents IA (LLM) }
   description:
     en: Prototyping assistants that combine a language model with tools and a defined task.
     fr: Prototyper des assistants qui combinent un modèle de langage, des outils et une tâche définie.

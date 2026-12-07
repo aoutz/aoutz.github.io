@@ -50,7 +50,7 @@ metrics:
     label: { en: BERTweet-Large models in the ensemble, fr: modèles BERTweet-Large dans l’ensemble }
 
 technologies: [Python, Transformers, BERTweet-Large, Apertus-8B, LoRA, Logistic stacking, Threshold calibration]
-skills: [machine-learning, model-evaluation, python]
+skills: [llms, machine-learning, model-evaluation, python]
 relatedProjects: [cardiovascular-classification, embodied-ai-navigation]
 
 # Media you can add later: leaderboard link, report, charts, model comparison figures.
