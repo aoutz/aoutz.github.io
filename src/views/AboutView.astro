@@ -8,9 +8,8 @@ import Gallery from '../components/Gallery.astro';
 import CompetencyLinks from '../components/CompetencyLinks.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import { profile } from '../data/profile';
-import { timeline } from '../data/timeline';
 import { getActivities } from '../lib/content';
-import { localizePath, tr, useTranslations } from '../i18n/utils';
+import { tr, useTranslations } from '../i18n/utils';
 import { pad } from '../lib/format';
 import { breadcrumbSchema, personSchema } from '../lib/seo';
 import type { Lang } from '../i18n/ui';
@@ -90,33 +89,9 @@ const intro =
     </div>
   </section>
 
-  <section class="section surface-light" aria-labelledby="timeline-title">
-    <div class="container">
-      <SectionHeader index="03" eyebrow={lang === 'fr' ? 'Repères' : 'Milestones'} title={t('about.timeline')} id="timeline-title" />
-      <ol role="list" class="ptl indent">
-        {
-          timeline.map((item) => (
-            <li class="ptl-item">
-              <span class="ptl-when serif">{item.when[lang]}</span>
-              <span class="ptl-text">
-                {item.href ? (
-                  <a class="inline" href={localizePath(item.href, lang)}>
-                    {item.text[lang]}
-                  </a>
-                ) : (
-                  item.text[lang]
-                )}
-              </span>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
   <section class="section surface-white" aria-labelledby="languages-title">
     <div class="container">
-      <SectionHeader index="04" eyebrow={lang === 'fr' ? `${profile.languages.length} langues` : `${profile.languages.length} languages`} title={t('about.languages')} id="languages-title" />
+      <SectionHeader index="03" eyebrow={lang === 'fr' ? `${profile.languages.length} langues` : `${profile.languages.length} languages`} title={t('about.languages')} id="languages-title" />
       <dl class="langs indent">
         {
           profile.languages.map((l) => (
@@ -193,26 +168,7 @@ const intro =
   .act-gallery {
     margin-top: 1.75rem;
   }
-  .ptl {
-    border-top: 1px solid var(--line-strong);
-  }
-  .ptl-item {
-    display: grid;
-    gap: 0.25rem 2rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  @media (min-width: 700px) {
-    .ptl-item {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      align-items: baseline;
-    }
-  }
-  .ptl-when {
-    font-size: 1.6rem;
-    line-height: 1;
-    color: var(--navy);
-  }
+
   .langs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));

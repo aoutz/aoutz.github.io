@@ -41,9 +41,8 @@ src/
 ├── data/                    central settings
 │   ├── profile.ts           name, headline, availability, contact, CV files, languages,
 │   │                        search-engine switch, document-request form
-│   ├── education.ts         education timeline and grades
+│   ├── education.ts         education (About page)
 │   ├── impact.ts            the four "Selected impact" figures on the homepage
-│   ├── timeline.ts          personal timeline (About page)
 │   ├── skills.ts            competency categories and project categories
 │   └── navigation.ts        main menu
 ├── assets/images/           photos and logos, picked up by folder name (see its README)

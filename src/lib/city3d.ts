@@ -36,12 +36,12 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const C = {
-  navy: 0x102c4d,
-  blueDark: 0x184a83,
-  blue: 0x2764ae,
-  muted: 0x9ebfe0,
-  light: 0xdceaf8,
-  off: 0xf5f8fc,
+  navy: 0x2b2420,
+  blueDark: 0x8a3d20,
+  blue: 0xa84b28,
+  muted: 0xe2b48f,
+  light: 0xf1e4d6,
+  off: 0xfbf7f1,
   white: 0xffffff,
 };
 
@@ -126,7 +126,7 @@ export function mountCity(container: HTMLElement, opts: CityOptions) {
   const padGeo = new BoxGeometry(BLOCK, 0.12, BLOCK);
   const mats = {
     white: new MeshStandardMaterial({ color: C.white, roughness: 0.9 }),
-    light: new MeshStandardMaterial({ color: 0xeaf2fb, roughness: 0.9 }),
+    light: new MeshStandardMaterial({ color: 0xf6ede3, roughness: 0.9 }),
     muted: new MeshStandardMaterial({ color: C.muted, roughness: 0.85 }),
     navy: new MeshStandardMaterial({ color: C.blueDark, roughness: 0.7 }),
   };

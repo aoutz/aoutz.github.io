@@ -268,7 +268,6 @@ role: { en: New title, fr: Nouvel intitulé }
 startDate: '2025-12'
 endDate: '2026-11'      # or null for "Present"
 ```
-Also update `src/data/timeline.ts` if the year shown on the About page changes.
 
 ---
 
