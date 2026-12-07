@@ -6,7 +6,6 @@ import FeaturedWork from '../components/FeaturedWork.astro';
 import CompetencyMap from '../components/CompetencyMap.astro';
 import ExperienceIndex from '../components/ExperienceIndex.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import ContactBlock from '../components/ContactBlock.astro';
 import { localizePath, useTranslations } from '../i18n/utils';
 import { personSchema } from '../lib/seo';
 import type { Lang } from '../i18n/ui';
@@ -36,7 +35,6 @@ const t = useTranslations(lang);
     </div>
   </section>
 
-  <ContactBlock lang={lang} eyebrow={false} />
 </BaseLayout>
 
 <style>
