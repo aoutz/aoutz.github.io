@@ -1,0 +1,119 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import { tr, useTranslations, type Localized } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+type Media = { src: string; alt: Localized; position: string };
+interface Props {
+  lang: Lang;
+  before: Media;
+  after: Media;
+  caption?: Localized;
+}
+const { lang, before, after, caption } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<figure class="ba" data-ba style="--pos:50%">
+  <div class="ba-stage">
+    <div class="ba-layer">
+      <ResponsiveImage src={before.src} alt={tr(before.alt, lang)} position={before.position} />
+    </div>
+    <div class="ba-layer ba-after">
+      <ResponsiveImage src={after.src} alt={tr(after.alt, lang)} position={after.position} />
+    </div>
+    <span class="ba-line" aria-hidden="true"></span>
+    <span class="ba-tag ba-tag--before">{t('proj.before')}</span>
+    <span class="ba-tag ba-tag--after">{t('proj.after')}</span>
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label={t('proj.compareLabel')} />
+  </div>
+  {caption && <figcaption>{tr(caption, lang)}</figcaption>}
+</figure>
+
+<style>
+  .ba {
+    margin: 0;
+  }
+  .ba-stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--blue-light);
+  }
+  .ba-layer,
+  .ba-layer :global(picture),
+  .ba-layer :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba-after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .ba-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--white);
+    pointer-events: none;
+  }
+  .ba-line::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--navy);
+    border: 2px solid var(--white);
+  }
+  .ba-tag {
+    position: absolute;
+    top: 1rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .ba-tag--before {
+    left: 1rem;
+  }
+  .ba-tag--after {
+    right: 1rem;
+  }
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+  }
+  .ba-range:focus-visible + * ,
+  .ba-stage:has(.ba-range:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>('input');
+    range?.addEventListener('input', () => root.style.setProperty('--pos', `${range.value}%`));
+  });
+</script>

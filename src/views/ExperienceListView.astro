@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ExperienceIndex from '../components/ExperienceIndex.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { useTranslations } from '../i18n/utils';
+import { breadcrumbSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path="/experience/"
+  title={t('meta.experience')}
+  description={t('meta.experienceDescription')}
+  jsonLd={breadcrumbSchema(lang, [{ name: t('nav.home'), path: '/' }, { name: t('nav.experience'), path: '/experience/' }])}
+>
+  <PageHeader eyebrow={t('exp.eyebrow')} title={t('exp.title')} lead={t('exp.lead')} art="routes" />
+  <section class="section surface-off section--top">
+    <div class="container">
+      <ExperienceIndex lang={lang} detailed />
+    </div>
+  </section>
+  <ContactBlock lang={lang} />
+</BaseLayout>
+
+<style>
+  .section--top {
+    padding-top: clamp(32px, 4vw, 64px);
+  }
+</style>

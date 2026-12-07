@@ -1,0 +1,70 @@
+# Project 09 — Industrial Remote Assistance (Artos / AGAS / UNIL)
+# A planning assignment. Do not describe a deployed system unless there is evidence for it.
+order: 9
+title: { en: Industrial Remote Assistance, fr: Assistance à distance industrielle }
+category: product-business
+when: { en: 6 months, fr: 6 mois }
+context: Artos · AGAS · UNIL
+artwork: planning
+
+summary:
+  en: A structured project plan for remote assistance to technicians who work on manufacturing machinery.
+  fr: Un plan de projet structuré pour l’assistance à distance des techniciens qui interviennent sur des machines de production.
+
+built:
+  en: >-
+    A project plan for remote assistance to industrial technicians working with manufacturing
+    machinery, turning operational requirements into scope, schedule, budget and risks.
+  fr: >-
+    Un plan de projet pour l’assistance à distance de techniciens industriels travaillant sur des
+    machines de production, qui traduit les besoins opérationnels en périmètre, calendrier, budget
+    et risques.
+
+why:
+  en: >-
+    Before any technology is chosen, a project like this needs a scope, roles, costs and risks that
+    everyone involved agrees on.
+  fr: >-
+    Avant de choisir une technologie, un tel projet a besoin d’un périmètre, de rôles, de coûts et
+    de risques sur lesquels toutes les parties s’accordent.
+
+approach:
+  - en: Broke the scope down into a work breakdown structure (WBS).
+    fr: J’ai décomposé le périmètre en une structure de découpage du projet (WBS).
+  - en: Assigned responsibilities in a RACI matrix.
+    fr: J’ai réparti les responsabilités dans une matrice RACI.
+  - en: Planned the schedule in a Gantt chart, with milestones and a budget.
+    fr: J’ai planifié le calendrier dans un diagramme de Gantt, avec jalons et budget.
+  - en: Set up earned value management and a risk register to follow progress and risks.
+    fr: J’ai mis en place la gestion de la valeur acquise et un registre des risques pour suivre l’avancement et les risques.
+
+outcome:
+  en: A complete, structured project plan.
+  fr: Un plan de projet complet et structuré.
+
+note:
+  en: A project planning and industrial digitalisation assignment. No production system was deployed as part of it.
+  fr: Un mandat de planification de projet et de numérisation industrielle. Aucun système n’a été mis en production dans ce cadre.
+
+technologies: [WBS, RACI, Gantt planning, Earned value management, Budgeting, Milestones, Risk register]
+skills: [project-management, stakeholder-communication, user-needs, digital-workflows]
+relatedProjects: [sme-digital-transformation]
+
+diagrams:
+  - kind: flow
+    title: { en: From requirements to a plan, fr: Des besoins au plan }
+    steps:
+      - label: { en: Requirements, fr: Besoins }
+        detail: { en: Operational needs of technicians, fr: Besoins opérationnels des techniciens }
+      - label: WBS
+        detail: { en: Scope broken into work packages, fr: Périmètre découpé en lots }
+      - label: RACI
+        detail: { en: Who does what, fr: Qui fait quoi }
+      - label: { en: Gantt and budget, fr: Gantt et budget }
+        detail: { en: Milestones and costs, fr: Jalons et coûts }
+      - label: { en: EVM and risks, fr: EVM et risques }
+        detail: { en: Progress and risk tracking, fr: Suivi de l’avancement et des risques }
+
+cover: null
+gallery: []
+documents: []

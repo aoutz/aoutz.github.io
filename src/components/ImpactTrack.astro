@@ -1,0 +1,217 @@
+---
+/**
+ * "Selected impact": four figures, each with its source and context.
+ * Desktop: columns that widen on hover/focus. Mobile: a horizontal, snap-scrolling track.
+ */
+import SectionHeader from './SectionHeader.astro';
+import { impact } from '../data/impact';
+import { localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="impact surface-navy section" aria-labelledby="impact-title">
+  <span class="impact-art" aria-hidden="true"></span>
+  <div class="container">
+    <SectionHeader index="01" eyebrow={t('impact.eyebrow')} title={t('impact.title')} id="impact-title" />
+    <ol role="list" class="track" data-track>
+      {
+        impact.map((item, i) => (
+          <li class="cell" data-active={i === 0 ? 'true' : undefined}>
+            <a class="cell-link" href={localizePath(item.href, lang)}>
+              <span class="cell-top">
+                <span class="cell-num">{pad(i + 1)}</span>
+                <span class="cell-source">{tr(item.source, lang)}</span>
+              </span>
+              <span class="cell-value num-figure">{tr(item.value, lang)}</span>
+              <span class="cell-unit">{tr(item.unit, lang)}</span>
+              <span class="cell-label">{tr(item.label, lang)}</span>
+              <span class="cell-context">{tr(item.context, lang)}</span>
+              <span class="cell-cta">
+                {t('impact.read')} <span class="arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="impact-hint">{t('impact.hint')}</p>
+  </div>
+</section>
+
+<style>
+  .impact {
+    overflow: hidden;
+  }
+  .impact-art {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(115deg, transparent 70%, rgb(39 100 174 / 0.28) 70% 84%, transparent 84%),
+      linear-gradient(to right, rgb(158 191 224 / 0.06) 1px, transparent 1px) 0 0 / 80px 80px;
+    pointer-events: none;
+  }
+  .container {
+    position: relative;
+  }
+  .track {
+    display: flex;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
+  }
+  .cell {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 600ms var(--ease);
+  }
+  .cell + .cell {
+    border-left: 1px solid var(--line);
+  }
+  .cell-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 460px;
+    padding: 1.75rem 1.5rem 2rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color var(--t) var(--ease);
+  }
+  .cell-link:focus-visible {
+    outline-offset: -3px;
+  }
+  .cell-top {
+    min-height: 2.6em;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .cell-num {
+    color: var(--ink);
+  }
+  .cell-value {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(3.4rem, 2.2rem + 3.4vw, 6.25rem);
+    white-space: nowrap;
+  }
+  .cell-unit {
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--blue-muted);
+  }
+  .cell-label {
+    margin-top: 1.25rem;
+    font-weight: 500;
+  }
+  .cell-context {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    max-width: 38ch;
+  }
+  .cell-cta {
+    display: inline-flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--blue-muted);
+  }
+  .cell-cta .arrow {
+    transition: transform var(--t) var(--ease);
+  }
+  .cell-link:hover .arrow,
+  .cell-link:focus-visible .arrow {
+    transform: translateX(4px);
+  }
+  .impact-hint {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  /* Desktop: the active column widens to reveal context */
+  @media (min-width: 1000px) {
+    .cell-context,
+    .cell-cta {
+      opacity: 0.0;
+      transform: translateY(6px);
+      transition:
+        opacity 400ms var(--ease),
+        transform 400ms var(--ease);
+    }
+    .cell[data-active='true'] {
+      flex-grow: 1.9;
+    }
+    .cell[data-active='true'] .cell-link {
+      background: rgb(255 255 255 / 0.05);
+    }
+    .cell[data-active='true'] .cell-context,
+    .cell[data-active='true'] .cell-cta {
+      opacity: 1;
+      transform: none;
+      transition-delay: 160ms;
+    }
+    .cell:not([data-active='true']) .cell-context {
+      visibility: hidden;
+    }
+    .cell-value {
+      font-size: clamp(2.6rem, 0.9rem + 3vw, 4.9rem);
+    }
+  }
+  /* Without JS, show everything */
+  :global(html:not(.js)) .cell-context,
+  :global(html:not(.js)) .cell-cta {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+
+  /* Mobile and tablet: horizontal scrolling track */
+  @media (max-width: 999px) {
+    .track {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      border-bottom: 0;
+    }
+    .cell {
+      flex: 0 0 min(82vw, 360px);
+      scroll-snap-align: start;
+      border-bottom: 1px solid var(--line);
+    }
+    .cell-link {
+      min-height: 400px;
+    }
+    .impact-hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-track]').forEach((track) => {
+    const cells = [...track.querySelectorAll<HTMLElement>('.cell')];
+    const activate = (cell: HTMLElement) => cells.forEach((c) => (c.dataset.active = String(c === cell)));
+    cells.forEach((cell) => {
+      cell.addEventListener('mouseenter', () => activate(cell));
+      cell.addEventListener('focusin', () => activate(cell));
+    });
+  });
+</script>

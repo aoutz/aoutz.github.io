@@ -1,0 +1,100 @@
+---
+import { getImage } from 'astro:assets';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { tr, type Localized } from '../i18n/utils';
+import { resolveImage, isSvg } from '../lib/media';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  items: { src: string; alt: Localized; caption?: Localized; credit?: string; position: string }[];
+}
+const { lang, items } = Astro.props;
+const full = await Promise.all(
+  items.map(async (item) => {
+    const img = resolveImage(item.src);
+    if (isSvg(item.src)) return img.src;
+    const out = await getImage({ src: img, width: Math.min(img.width, 2400), format: 'webp' });
+    return out.src;
+  }),
+);
+---
+
+<ul role="list" class:list={['gallery', `gallery--${Math.min(items.length, 4)}`]}>
+  {
+    items.map((item, i) => (
+      <li class="g-item">
+        <figure>
+          <a class="g-link" href={full[i]} target="_blank" rel="noopener">
+            <ResponsiveImage
+              src={item.src}
+              alt={tr(item.alt, lang)}
+              position={item.position}
+              sizes={i === 0 ? '(min-width: 1360px) 1200px, 100vw' : '(min-width: 900px) 50vw, 100vw'}
+            />
+          </a>
+          {(item.caption || item.credit) && (
+            <figcaption>
+              {item.caption && <span>{tr(item.caption, lang)}</span>}
+              {item.credit && <span class="credit">© {item.credit}</span>}
+            </figcaption>
+          )}
+        </figure>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .g-item:first-child {
+    grid-column: 1 / -1;
+  }
+  .gallery--2 .g-item:first-child {
+    grid-column: auto;
+  }
+  @media (max-width: 700px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+  figure {
+    margin: 0;
+  }
+  .g-link {
+    display: block;
+    overflow: hidden;
+    background: var(--blue-light);
+  }
+  .g-link :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 700ms var(--ease);
+  }
+  .g-item:first-child .g-link :global(img) {
+    aspect-ratio: 16 / 8;
+  }
+  .gallery--2 .g-item:first-child .g-link :global(img) {
+    aspect-ratio: 3 / 2;
+  }
+  .g-link:hover :global(img) {
+    transform: scale(1.02);
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .credit {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+</style>

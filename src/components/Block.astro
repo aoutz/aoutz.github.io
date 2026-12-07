@@ -1,0 +1,59 @@
+---
+/** A labelled block in the editorial two-column grid used on detail pages. */
+interface Props {
+  index?: string;
+  title: string;
+  id?: string;
+  wide?: boolean;
+}
+const { index, title, id, wide = false } = Astro.props;
+---
+
+<section class:list={['block', 'grid-12', wide && 'block--wide']} aria-labelledby={id}>
+  <h2 class="block-title" id={id}>
+    {index && <span class="block-num">{index}</span>}
+    <span>{title}</span>
+  </h2>
+  <div class="block-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .block {
+    row-gap: 1.25rem;
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--line);
+  }
+  .block-title {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .block-num {
+    color: var(--accent);
+  }
+  .block-body {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  @media (min-width: 900px) {
+    .block-title {
+      grid-column: 1 / span 3;
+      padding-top: 0.35rem;
+    }
+    .block-body {
+      grid-column: 4 / span 8;
+    }
+    .block--wide .block-body {
+      grid-column: 4 / -1;
+    }
+  }
+</style>

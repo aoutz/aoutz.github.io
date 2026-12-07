@@ -1,0 +1,140 @@
+# Experience 02 — sstnettoyage Sàrl
+order: 2
+featured: true
+featuredOrder: 2
+headline:
+  en: Building the digital foundations of a business.
+  fr: Construire les fondations numériques d’une entreprise.
+
+organisation: sstnettoyage Sàrl
+organisationShort: sstnettoyage
+organisationDetail:
+  en: Professional cleaning company
+  fr: Entreprise de nettoyage professionnel
+role:
+  en: Co-Founder — Business Operations & Digital Systems
+  fr: Cofondateur — Opérations et systèmes numériques
+employment:
+  en: Co-founder, alongside my MSc
+  fr: Cofondateur, en parallèle de mon master
+location:
+  en: Préverenges / Lausanne, Switzerland
+  fr: Préverenges / Lausanne, Suisse
+startDate: '2026-04'
+endDate: null
+website:
+  url: https://sstnettoyage.ch/
+  label: sstnettoyage.ch
+
+logo: null
+cover: null
+artwork: growth
+
+opening:
+  en: At 22, I wanted to experience what it meant to build a business from the ground up, not just develop software for one.
+  fr: À 22 ans, je voulais vivre ce que signifie construire une entreprise de A à Z, et pas seulement développer des logiciels pour l’une d’elles.
+
+overview:
+  en: >-
+    In April 2026, I co-founded a professional cleaning company with a friend. I took charge of
+    its commercial, administrative and digital foundations: the website, the quotation and customer
+    workflows, and the campaigns that bring in new requests.
+  fr: >-
+    En avril 2026, j’ai cofondé une entreprise de nettoyage professionnel avec un ami. Je me suis
+    chargé de ses fondations commerciales, administratives et numériques : le site web, les processus
+    de devis et de suivi des clients, et les campagnes qui amènent de nouvelles demandes.
+
+challenge:
+  en: >-
+    The business started with two cleaning operators. Around them, everything still had to be
+    built: a way to be found, to receive and price requests, and to keep track of customers.
+  fr: >-
+    L’entreprise a démarré avec deux opérateurs de nettoyage. Autour d’eux, tout restait à
+    construire : une façon d’être trouvés, de recevoir et chiffrer les demandes, et de suivre
+    les clients.
+
+responsibility:
+  en: >-
+    Build the systems that would let the business acquire customers, organise requests and scale
+    its operations.
+  fr: >-
+    Mettre en place les systèmes qui permettraient à l’entreprise d’attirer des clients, d’organiser
+    les demandes et de développer son activité.
+
+actions:
+  - en: Helped define the business strategy and operating model.
+    fr: J’ai participé à la définition de la stratégie et du modèle opérationnel.
+  - en: Designed and deployed the website.
+    fr: J’ai conçu et mis en ligne le site web.
+  - en: Built the CRM, quotation and customer-management workflows.
+    fr: J’ai construit le CRM et les processus de devis et de gestion des clients.
+  - en: Structured the commercial and administrative processes.
+    fr: J’ai structuré les processus commerciaux et administratifs.
+  - en: Ran customer acquisition campaigns with Google Ads, GA4, Google Tag Manager and conversion tracking.
+    fr: J’ai mené les campagnes d’acquisition avec Google Ads, GA4, Google Tag Manager et le suivi des conversions.
+  - en: Analysed lead performance to improve acquisition and operations.
+    fr: J’ai analysé la performance des prospects pour améliorer l’acquisition et l’organisation.
+
+outcome:
+  en: >-
+    The campaigns generated 89 recorded leads in about two months. Within about six months, the
+    company’s field team grew from two to seven operators. That growth belongs to the whole
+    company; my part was the systems that brought requests in and kept them organised.
+  fr: >-
+    Les campagnes ont généré 89 prospects enregistrés en deux mois environ. En six mois environ,
+    l’équipe de terrain est passée de deux à sept opérateurs. Cette croissance est celle de toute
+    l’entreprise ; ma part, ce sont les systèmes qui ont fait entrer les demandes et les ont
+    gardées organisées.
+
+metrics:
+  - value: '89'
+    label: { en: recorded leads, fr: prospects enregistrés }
+    context: { en: "In about two months of campaigns, measured with conversion tracking.", fr: "En deux mois de campagnes environ, mesurés par le suivi des conversions." }
+  - value: '2 → 7'
+    label: { en: field operators, fr: opérateurs de terrain }
+    context: { en: Company-level growth within about six months of founding., fr: Croissance de l’entreprise en six mois environ après sa fondation. }
+
+growth:
+  title: { en: The field team, fr: L’équipe de terrain }
+  unit: { en: operators, fr: opérateurs }
+  from: { value: 2, label: { en: "At founding, April 2026", fr: "À la fondation, avril 2026" } }
+  to: { value: 7, label: { en: About six months later, fr: Six mois plus tard environ } }
+  caption:
+    en: Each square is one cleaning operator. A company-level result, not a personal one.
+    fr: Chaque carré représente un opérateur. Un résultat de l’entreprise, pas un résultat personnel.
+
+diagrams:
+  - kind: flow
+    title: { en: The customer journey I built, fr: Le parcours client que j’ai construit }
+    steps:
+      - label: { en: Acquisition, fr: Acquisition }
+        detail: { en: Search campaigns and the website, fr: Campagnes sur les moteurs de recherche et site web }
+      - label: { en: Quote request, fr: Demande de devis }
+        detail: { en: A request specific to each service, fr: Une demande propre à chaque prestation }
+      - label: { en: Customer management, fr: Gestion des clients }
+        detail: { en: "CRM, quotes and follow-up", fr: "CRM, devis et suivi" }
+      - label: { en: Service delivery, fr: Prestation }
+        detail: { en: Scheduled with the field team, fr: Planifiée avec l’équipe de terrain }
+
+details:
+  - title: { en: Tools, fr: Outils }
+    items: [Google Ads, Google Analytics 4, Google Tag Manager, Conversion tracking, CRM, Website]
+
+technologies: [Google Ads, GA4, Google Tag Manager, Conversion tracking, CRM, Website]
+skills:
+  - entrepreneurship
+  - crm
+  - digital-workflows
+  - workflow-automation
+  - operational-analytics
+  - user-needs
+  - project-management
+  - agility
+  - stakeholder-communication
+relatedProjects:
+  - sme-digital-transformation
+
+gallery: []
+documents: []
+references:
+  availableOnRequest: false

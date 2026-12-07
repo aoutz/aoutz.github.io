@@ -1,0 +1,66 @@
+---
+/** Header for index pages: large title, lead text and a geometric band. */
+import Artwork from './Artwork.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  art?: string;
+}
+const { eyebrow, title, lead, art } = Astro.props;
+---
+
+<header class="page-header surface-off">
+  <div class="container grid-12 ph-grid">
+    <div class="ph-text">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="h1 ph-title">{title}</h1>
+      {lead && <p class="lead ph-lead">{lead}</p>}
+      <slot />
+    </div>
+    {
+      art && (
+        <div class="ph-art" aria-hidden="true">
+          <Artwork variant={art} />
+        </div>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: clamp(56px, 8vw, 128px) clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+  .ph-grid {
+    row-gap: 2.5rem;
+    align-items: end;
+  }
+  .ph-text {
+    grid-column: 1 / -1;
+  }
+  .ph-title {
+    margin-top: 1.5rem;
+  }
+  .ph-lead {
+    margin-top: 1.5rem;
+    max-width: 50ch;
+  }
+  .ph-art {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .ph-text {
+      grid-column: 1 / span 8;
+    }
+    .ph-art {
+      display: block;
+      grid-column: 10 / -1;
+      aspect-ratio: 1;
+      overflow: hidden;
+      clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+</style>

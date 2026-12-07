@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { useTranslations } from '../i18n/utils';
+import { breadcrumbSchema, personSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path="/contact/"
+  title={t('meta.contact')}
+  description={t('meta.contactDescription')}
+  jsonLd={[personSchema(lang), breadcrumbSchema(lang, [{ name: t('nav.home'), path: '/' }, { name: t('nav.contact'), path: '/contact/' }])]}
+>
+  <div class="contact-page">
+    <ContactBlock lang={lang} heading="h1" />
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-page :global(.contact) {
+    min-height: calc(100vh - var(--header-h));
+    display: flex;
+    align-items: center;
+  }
+  .contact-page :global(.contact > .container) {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,289 @@
+# Competencies shown in the "How I work" map.
+#
+# id:          a short unique name, used by experiences, projects and activities in their `skills:` list
+# domain:      engineering | security | ai | data | human
+# mode:        practice  = applied in my work or projects
+#              familiar  = understood conceptually, not deployed in production
+#
+# Evidence is not listed here: it is collected automatically from every experience,
+# project and activity that mentions the competency id in its `skills:` list.
+
+# ---------------------------------------------------------------- Engineering foundations
+- id: software-architecture
+  domain: engineering
+  label: { en: Software architecture, fr: Architecture logicielle }
+  description:
+    en: Structuring a system into parts that can be built, tested and changed independently.
+    fr: Découper un système en parties que l’on peut construire, tester et faire évoluer séparément.
+
+- id: algorithms
+  domain: engineering
+  label: { en: Algorithms, fr: Algorithmique }
+  description:
+    en: Choosing data structures and algorithms that keep a program correct and fast enough.
+    fr: Choisir les structures de données et les algorithmes qui gardent un programme correct et suffisamment rapide.
+
+- id: distributed-systems
+  domain: engineering
+  label: { en: Distributed systems, fr: Systèmes distribués }
+  description:
+    en: Designing components that cooperate over a network without a central coordinator.
+    fr: Concevoir des composants qui coopèrent à travers un réseau sans coordinateur central.
+
+- id: operating-systems
+  domain: engineering
+  label: { en: "Operating systems & systems programming", fr: Systèmes d’exploitation et programmation système }
+  description:
+    en: Working close to memory, processes and files, mostly in C and on Linux.
+    fr: Travailler au plus près de la mémoire, des processus et des fichiers, surtout en C et sous Linux.
+
+- id: networking
+  domain: engineering
+  label: { en: Networks, fr: Réseaux }
+  description:
+    en: Understanding how data travels, from cellular links and TCP/IP to peer-to-peer protocols.
+    fr: Comprendre comment circulent les données, des liaisons cellulaires et de TCP/IP aux protocoles pair-à-pair.
+
+- id: concurrency
+  domain: engineering
+  label: { en: Concurrency, fr: Concurrence }
+  description:
+    en: Writing code that stays correct when many things happen at the same time.
+    fr: Écrire du code qui reste correct lorsque beaucoup de choses se produisent en même temps.
+
+- id: debugging-performance
+  domain: engineering
+  label: { en: "Debugging & performance analysis", fr: Débogage et analyse de performance }
+  description:
+    en: Tracing a fault to its cause, whether it sits in memory, a cable or a request under load.
+    fr: Remonter une panne jusqu’à sa cause, qu’elle se trouve dans la mémoire, un câble ou une requête sous charge.
+
+# ---------------------------------------------------------------- Cybersecurity & reliability
+- id: secure-design
+  domain: security
+  label: { en: Secure system design, fr: Conception de systèmes sécurisés }
+  description:
+    en: Building with security and data-protection policies in mind from the start, not as an afterthought.
+    fr: Intégrer dès le départ les règles de sécurité et de protection des données, et non après coup.
+
+- id: authentication
+  domain: security
+  label: { en: Authentication, fr: Authentification }
+  description:
+    en: Letting the right people sign in, with tested account and session flows.
+    fr: Permettre aux bonnes personnes de se connecter, avec des parcours de compte et de session testés.
+
+- id: access-control
+  domain: security
+  label: { en: Access control concepts, fr: Notions de contrôle d’accès }
+  mode: familiar
+  description:
+    en: Identity and access governance and threat modelling, which I know from training and policy work rather than system design.
+    fr: Gouvernance des identités et des accès et modélisation des menaces, que je connais par la formation et les règles internes plutôt que par la conception de systèmes.
+
+- id: network-diagnostics
+  domain: security
+  label: { en: Network diagnostics, fr: Diagnostic réseau }
+  description:
+    en: Finding out why a device is not reporting, layer by layer, from the antenna to the server.
+    fr: Comprendre pourquoi un appareil ne transmet plus, couche par couche, de l’antenne au serveur.
+
+- id: data-protection
+  domain: security
+  label: { en: Data protection, fr: Protection des données }
+  description:
+    en: Handling personal and operational data within the rules of the organisation I work for.
+    fr: Traiter les données personnelles et opérationnelles dans le respect des règles de l’organisation pour laquelle je travaille.
+
+- id: testing-validation
+  domain: security
+  label: { en: "Testing & validation", fr: Tests et validation }
+  description:
+    en: Checking that a system does what it should, with unit tests, load tests and comparisons against reference data.
+    fr: Vérifier qu’un système fait ce qu’il doit, avec des tests unitaires, des tests de charge et des comparaisons avec des données de référence.
+
+# ---------------------------------------------------------------- Applied AI & automation
+- id: machine-learning
+  domain: ai
+  label: { en: Machine learning, fr: Apprentissage automatique }
+  description:
+    en: Training and comparing models, from logistic regression to transformers and reinforcement learning.
+    fr: Entraîner et comparer des modèles, de la régression logistique aux transformers et à l’apprentissage par renforcement.
+
+- id: model-evaluation
+  domain: ai
+  label: { en: Model evaluation, fr: Évaluation de modèles }
+  description:
+    en: Measuring what a model really does, and stating the conditions under which the numbers hold.
+    fr: Mesurer ce qu’un modèle fait réellement, et préciser dans quelles conditions les chiffres sont valables.
+
+- id: multimodal-ai
+  domain: ai
+  label: { en: Multimodal AI, fr: IA multimodale }
+  description:
+    en: Using models that work with images as well as text inside a product.
+    fr: Utiliser dans un produit des modèles qui traitent des images autant que du texte.
+
+- id: ai-literacy
+  domain: ai
+  label: { en: AI literacy, fr: Culture de l’IA }
+  description:
+    en: Knowing what current AI systems can and cannot do, and explaining it to non-specialists.
+    fr: Savoir ce que les systèmes d’IA actuels peuvent faire ou non, et l’expliquer à des non-spécialistes.
+
+- id: ai-assisted-development
+  domain: ai
+  label: { en: AI-assisted development, fr: Développement assisté par l’IA }
+  description:
+    en: Using AI coding tools to move faster while reviewing and testing what they produce.
+    fr: Utiliser des outils de code basés sur l’IA pour aller plus vite, en relisant et en testant ce qu’ils produisent.
+
+- id: llm-agents
+  domain: ai
+  label: { en: LLM-agent prototyping, fr: Prototypage d’agents LLM }
+  description:
+    en: Prototyping assistants that combine a language model with tools and a defined task.
+    fr: Prototyper des assistants qui combinent un modèle de langage, des outils et une tâche définie.
+
+- id: prompt-context
+  domain: ai
+  label: { en: "Prompt & context engineering", fr: Ingénierie de prompts et de contexte }
+  description:
+    en: Giving a model the instructions and context it needs to answer reliably.
+    fr: Donner à un modèle les instructions et le contexte dont il a besoin pour répondre de façon fiable.
+
+- id: structured-outputs
+  domain: ai
+  label: { en: "Structured outputs & tool calling", fr: Sorties structurées et appels d’outils }
+  description:
+    en: Getting models to return data a program can use, and to call functions with valid arguments.
+    fr: Obtenir des modèles des données exploitables par un programme et des appels de fonctions aux arguments valides.
+
+- id: workflow-automation
+  domain: ai
+  label: { en: Workflow automation, fr: Automatisation des processus }
+  description:
+    en: Turning repetitive steps, such as preparing a quote, into a reliable automated flow.
+    fr: Transformer des étapes répétitives, comme la préparation d’un devis, en un flux automatisé fiable.
+
+- id: rag-embeddings
+  domain: ai
+  label: { en: "Retrieval & embeddings", fr: Recherche augmentée et embeddings }
+  mode: familiar
+  description:
+    en: Retrieval-augmented generation and vector embeddings, which I understand conceptually but have not deployed in production.
+    fr: La génération augmentée par recherche et les embeddings vectoriels, que je comprends sur le plan conceptuel sans les avoir déployés en production.
+
+# ---------------------------------------------------------------- Data & digital systems
+- id: python
+  domain: data
+  label: Python
+  description:
+    en: My main language for data work, analysis scripts and machine learning.
+    fr: Mon langage principal pour le travail sur les données, les scripts d’analyse et l’apprentissage automatique.
+
+- id: sql
+  domain: data
+  label: { en: "SQL & PostgreSQL", fr: SQL et PostgreSQL }
+  description:
+    en: Querying and checking operational data stored in relational databases.
+    fr: Interroger et vérifier des données opérationnelles stockées dans des bases relationnelles.
+
+- id: apis
+  domain: data
+  label: { en: "APIs & REST", fr: API et REST }
+  description:
+    en: Connecting systems through documented REST/JSON interfaces.
+    fr: Relier des systèmes au moyen d’interfaces REST/JSON documentées.
+
+- id: erp-integration
+  domain: data
+  label: { en: ERP integration, fr: Intégration ERP }
+  description:
+    en: Making operational data flow between business software and the tools people use every day.
+    fr: Faire circuler les données opérationnelles entre les logiciels de gestion et les outils utilisés au quotidien.
+
+- id: crm
+  domain: data
+  label: CRM
+  description:
+    en: Organising customer requests, quotes and follow-ups so nothing gets lost.
+    fr: Organiser les demandes, les devis et les relances des clients pour que rien ne se perde.
+
+- id: data-visualisation
+  domain: data
+  label: { en: Data visualisation, fr: Visualisation de données }
+  description:
+    en: Turning results into charts and figures that people can read quickly.
+    fr: Transformer des résultats en graphiques et figures lisibles rapidement.
+
+- id: operational-analytics
+  domain: data
+  label: { en: Operational analytics, fr: Analyse opérationnelle }
+  description:
+    en: Using data to answer concrete questions, such as whether a truck collected a street or which campaign brought leads.
+    fr: Utiliser les données pour répondre à des questions concrètes, comme savoir si un camion est passé dans une rue ou quelle campagne a apporté des prospects.
+
+- id: digital-workflows
+  domain: data
+  label: { en: Digital workflows, fr: Processus numériques }
+  description:
+    en: Designing the sequence of tools and steps that a team actually follows.
+    fr: Concevoir l’enchaînement d’outils et d’étapes qu’une équipe suit réellement.
+
+# ---------------------------------------------------------------- Human & business
+- id: user-needs
+  domain: human
+  label: { en: Understanding user needs, fr: Comprendre les besoins des utilisateurs }
+  description:
+    en: Listening to how people work before deciding what to build.
+    fr: Écouter comment les gens travaillent avant de décider quoi construire.
+
+- id: stakeholder-communication
+  domain: human
+  label: { en: Stakeholder communication, fr: Communication avec les parties prenantes }
+  description:
+    en: Keeping drivers, technicians, suppliers, IT and managers aligned on the same problem.
+    fr: Garder chauffeurs, techniciens, fournisseurs, informatique et direction alignés sur le même problème.
+
+- id: project-management
+  domain: human
+  label: { en: Project management, fr: Gestion de projet }
+  description:
+    en: Planning scope, time, budget and risk, then keeping the plan honest as things change.
+    fr: Planifier périmètre, délais, budget et risques, puis tenir le plan à jour quand la situation change.
+
+- id: entrepreneurship
+  domain: human
+  label: { en: Entrepreneurship, fr: Entrepreneuriat }
+  description:
+    en: Building a business, from the operating model to the first customers.
+    fr: Construire une entreprise, du modèle opérationnel aux premiers clients.
+
+- id: creative-thinking
+  domain: human
+  label: { en: Creative thinking, fr: Pensée créative }
+  description:
+    en: Looking for a different angle when the obvious approach does not work.
+    fr: Chercher un autre angle quand l’approche évidente ne fonctionne pas.
+
+- id: agility
+  domain: human
+  label: { en: "Agility & flexibility", fr: Agilité et flexibilité }
+  description:
+    en: Switching between code, field work and business decisions within the same week.
+    fr: Passer du code au terrain et aux décisions d’entreprise au cours d’une même semaine.
+
+- id: resilience
+  domain: human
+  label: { en: Resilience, fr: Résilience }
+  description:
+    en: Staying with a difficult problem long enough to understand it.
+    fr: Rester sur un problème difficile assez longtemps pour le comprendre.
+
+- id: public-speaking
+  domain: human
+  label: { en: Public speaking, fr: Prise de parole }
+  description:
+    en: Speaking with confidence in front of a group, a skill I built through twelve years of theatre.
+    fr: Parler avec assurance devant un groupe, une compétence construite en douze ans de théâtre.

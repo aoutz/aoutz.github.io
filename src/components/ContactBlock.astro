@@ -1,0 +1,150 @@
+---
+import { profile } from '../data/profile';
+import { tr, useTranslations } from '../i18n/utils';
+import { availableCvs } from '../lib/files';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  heading?: 'h1' | 'h2';
+  index?: string;
+}
+const { lang, heading = 'h2', index } = Astro.props;
+const t = useTranslations(lang);
+const cvs = availableCvs(lang);
+const Tag = heading;
+---
+
+<section class="contact surface-dark section" aria-labelledby="contact-title">
+  <span class="contact-art" aria-hidden="true"></span>
+  <div class="container grid-12 contact-grid">
+    <div class="c-head">
+      <p class="eyebrow">{index && <span class="num">{index}</span>}<span>{t('contact.eyebrow')}</span></p>
+      <Tag id="contact-title" class="h1 c-title">{t('contact.title')}</Tag>
+      <p class="lead c-lead">{t('contact.lead')}</p>
+      <a class="c-email serif" href={`mailto:${profile.email}`}>{profile.email}</a>
+      {
+        profile.availability.enabled && (
+          <p class="c-available">{lang === 'fr' ? profile.availability.fr : profile.availability.en}</p>
+        )
+      }
+    </div>
+
+    <dl class="c-list">
+      <div>
+        <dt class="label">{t('contact.email')}</dt>
+        <dd><a class="link" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+      </div>
+      <div>
+        <dt class="label">LinkedIn</dt>
+        <dd><a class="link" href={profile.links.linkedin} rel="me noopener">linkedin.com/in/zyad-aoutir</a></dd>
+      </div>
+      <div>
+        <dt class="label">GitHub</dt>
+        <dd><a class="link" href={profile.links.github} rel="me noopener">github.com/aoutz</a></dd>
+      </div>
+      <div>
+        <dt class="label">{t('contact.location')}</dt>
+        <dd>{tr(profile.location, lang)}</dd>
+      </div>
+      {
+        profile.phone.enabled && profile.phone.number && (
+          <div>
+            <dt class="label">{t('contact.phone')}</dt>
+            <dd><a class="link" href={`tel:${profile.phone.number.replace(/\s+/g, '')}`}>{profile.phone.number}</a></dd>
+          </div>
+        )
+      }
+      {
+        cvs.length > 0 && (
+          <div>
+            <dt class="label">{t('contact.cv')}</dt>
+            <dd class="c-cvs">
+              {cvs.map((cv) => (
+                <a class="link" href={cv.href} download>
+                  {cv.lang === 'fr' ? t('contact.cvFr') : t('contact.cvEn')} ↓
+                </a>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .contact {
+    overflow: hidden;
+  }
+  .contact-art {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, transparent 55%, rgb(16 44 77 / 0.55) 55%),
+      linear-gradient(to right, rgb(158 191 224 / 0.07) 1px, transparent 1px) 0 0 / 64px 64px;
+    pointer-events: none;
+  }
+  .contact-grid {
+    position: relative;
+    row-gap: 3rem;
+  }
+  .c-head {
+    grid-column: 1 / -1;
+  }
+  .c-list {
+    grid-column: 1 / -1;
+    align-self: end;
+    border-top: 1px solid var(--line-strong);
+  }
+  @media (min-width: 1000px) {
+    .c-head {
+      grid-column: 1 / span 7;
+    }
+    .c-list {
+      grid-column: 9 / -1;
+    }
+  }
+  .c-title {
+    margin-top: 1.5rem;
+  }
+  .c-lead {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+  }
+  .c-email {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: clamp(1.4rem, 0.9rem + 2.2vw, 2.6rem);
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--blue-muted);
+    overflow-wrap: anywhere;
+  }
+  .c-email:hover {
+    text-decoration-color: var(--white);
+  }
+  .c-available {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--blue-muted);
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+  .c-list > div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .c-list a {
+    text-decoration: none;
+  }
+  .c-cvs {
+    display: grid;
+    gap: 0.25rem;
+  }
+</style>

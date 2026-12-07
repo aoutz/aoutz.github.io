@@ -1,0 +1,78 @@
+# Project 01 — Embodied AI Navigation
+order: 1
+featured: true
+featuredOrder: 4
+headline:
+  en: Understanding how agents navigate.
+  fr: Comprendre comment des agents apprennent à se déplacer.
+
+title: { en: Embodied AI Navigation, fr: Navigation en IA incarnée }
+category: ai-data
+when: { en: 6 months, fr: 6 mois }
+artwork: trajectory
+
+summary:
+  en: I trained reinforcement-learning agents to navigate simulated indoor environments, then examined what spatial information they had learned.
+  fr: J’ai entraîné des agents par apprentissage par renforcement à se déplacer dans des intérieurs simulés, puis j’ai étudié l’information spatiale qu’ils avaient apprise.
+achievement:
+  en: 96–99% navigation success in the tested conditions
+  fr: 96 à 99 % de réussite de navigation dans les conditions testées
+
+built:
+  en: >-
+    I trained DD-PPO PointNav agents with three-layer LSTM policies in the Habitat simulator, using
+    Matterport3D and Gibson environments. In PointNav, an agent must reach a target given only its
+    relative coordinates and what it perceives along the way.
+  fr: >-
+    J’ai entraîné des agents PointNav avec DD-PPO et des politiques LSTM à trois couches dans le
+    simulateur Habitat, sur des environnements Matterport3D et Gibson. En PointNav, l’agent doit
+    atteindre une cible en ne connaissant que ses coordonnées relatives et ce qu’il perçoit en chemin.
+
+why:
+  en: >-
+    A success rate tells you whether an agent reaches its goal, not how. Comparing agents with
+    different visual inputs, and probing their memory, helps explain what they rely on.
+  fr: >-
+    Un taux de réussite dit si un agent atteint son but, pas comment il y parvient. Comparer des
+    agents dotés d’entrées visuelles différentes et sonder leur mémoire aide à comprendre sur quoi
+    ils s’appuient.
+
+approach:
+  - en: Trained and compared agents under five visual conditions.
+    fr: J’ai entraîné et comparé des agents dans cinq conditions visuelles.
+  - en: Ran more than 250 million training frames per sighted-model experiment.
+    fr: J’ai mené plus de 250 millions d’images d’entraînement par expérience avec un modèle voyant.
+  - en: Analysed the learned representations with centred kernel alignment (CKA), ridge regression and spatial decoding.
+    fr: J’ai analysé les représentations apprises par alignement de noyaux centré (CKA), régression ridge et décodage spatial.
+
+outcome:
+  en: >-
+    The agents reached 96–99% navigation success in the conditions I tested. These figures describe
+    the simulated environments and settings I evaluated; they do not imply the same performance
+    elsewhere or on a physical robot.
+  fr: >-
+    Les agents ont atteint 96 à 99 % de réussite de navigation dans les conditions testées. Ces
+    chiffres valent pour les environnements simulés et les réglages que j’ai évalués ; ils ne
+    garantissent pas les mêmes performances ailleurs ou sur un robot réel.
+
+metrics:
+  - value: { en: 96–99%, fr: 96–99 % }
+    label: { en: navigation success, fr: de réussite en navigation }
+    context: { en: In the tested simulated conditions only., fr: Uniquement dans les conditions simulées testées. }
+  - value: { en: 250M+, fr: 250 M+ }
+    label: { en: training frames, fr: images d’entraînement }
+    context: { en: Per sighted-model experiment., fr: Par expérience avec un modèle voyant. }
+  - value: '5'
+    label: { en: visual conditions compared, fr: conditions visuelles comparées }
+
+technologies: [Python, Deep reinforcement learning, DD-PPO, LSTM, Habitat, Matterport3D, Gibson, CKA, Ridge regression]
+skills: [machine-learning, model-evaluation, python]
+relatedProjects: [nlp-sentiment-classification, cardiovascular-classification]
+
+# Media you can add later: simulation videos, report, training curves, visualisations.
+cover: null
+background: null
+gallery: []
+videos: []
+diagrams: []
+documents: []

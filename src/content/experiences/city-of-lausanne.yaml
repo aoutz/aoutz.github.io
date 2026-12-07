@@ -1,0 +1,172 @@
+# Experience 01 — City of Lausanne
+# Dates: December 2025 to 30 November 2026 (shown as month and year).
+order: 1
+featured: true
+featuredOrder: 1
+headline:
+  en: Restoring reliable municipal fleet data.
+  fr: Rendre fiables les données d’une flotte municipale.
+
+organisation: City of Lausanne
+organisationShort: Lausanne
+organisationDetail:
+  en: Urban Cleanliness Service, Directorate of Finance and Mobility
+  fr: Service de la propreté urbaine, Direction des finances et de la mobilité
+role:
+  en: IT Project Manager — Data & Information Systems
+  fr: Chef de projet informatique — Données et systèmes d’information
+employment:
+  en: Part-time, 40%
+  fr: Temps partiel, 40 %
+location:
+  en: Lausanne / Renens, Switzerland
+  fr: Lausanne / Renens, Suisse
+startDate: '2025-12'
+endDate: '2026-11'
+website:
+  url: https://www.lausanne.ch/officiel/administration/finances-et-mobilite/proprete-urbaine.html
+  label: { en: lausanne.ch — Urban Cleanliness, fr: lausanne.ch — Propreté urbaine }
+
+# Optional media — see CONTENT_GUIDE.md
+logo: null            # e.g. companies/lausanne.svg (official logo only)
+cover: null
+artwork: routes
+
+opening:
+  en: The most unexpected place my Computer Science education has taken me is inside a rubbish truck.
+  fr: L’endroit le plus inattendu où mes études d’informatique m’ont mené, c’est l’intérieur d’un camion poubelle.
+
+overview:
+  en: >-
+    At the City of Lausanne’s Urban Cleanliness Service, I investigated why a 42-vehicle fleet
+    produced unreliable route and weighing data, then coordinated the fixes with municipal IT,
+    drivers, technicians and suppliers. On the eight vehicles migrated during my assignment,
+    the data now matches the onboard reference records.
+  fr: >-
+    Au Service de la propreté urbaine de la Ville de Lausanne, j’ai cherché à comprendre pourquoi
+    une flotte de 42 véhicules produisait des données de tournées et de pesage peu fiables, puis
+    j’ai coordonné les corrections avec l’informatique municipale, les chauffeurs, les techniciens
+    et les fournisseurs. Sur les huit véhicules migrés pendant ma mission, les données correspondent
+    désormais aux relevés de référence embarqués.
+
+challenge:
+  en: >-
+    The service employs about 340 people and serves more than 200,000 residents. Across its
+    42 vehicles, route and weighing data was unreliable: some trucks sent no data on a given day,
+    others only part of it. That made it hard to investigate a missed collection, reconstruct what
+    a vehicle had done or produce operational reports.
+  fr: >-
+    Le service compte environ 340 collaborateurs et dessert plus de 200 000 habitants. Sur ses
+    42 véhicules, les données de tournées et de pesage n’étaient pas fiables : certains camions
+    n’envoyaient rien certains jours, d’autres seulement une partie. Il devenait difficile
+    d’enquêter sur une collecte manquée, de reconstituer l’activité d’un véhicule ou de produire
+    des rapports d’exploitation.
+
+responsibility:
+  en: >-
+    My job was to find out why the data could not be trusted, identify the technical failures and
+    coordinate improvements with municipal IT, drivers, technicians and external suppliers.
+  fr: >-
+    Ma mission : comprendre pourquoi les données n’étaient pas fiables, identifier les pannes
+    techniques et coordonner les améliorations avec l’informatique municipale, les chauffeurs,
+    les techniciens et les fournisseurs externes.
+
+actions:
+  - en: Ran operational diagnostics and benchmarked data quality across the fleet.
+    fr: J’ai mené des diagnostics opérationnels et mesuré la qualité des données sur l’ensemble de la flotte.
+  - en: Inspected vehicle trackers, antennas, cables and embedded systems.
+    fr: J’ai inspecté les traceurs, les antennes, les câbles et les systèmes embarqués des véhicules.
+  - en: Configured and installed replacement telematics devices.
+    fr: J’ai configuré et installé des boîtiers télématiques de remplacement.
+  - en: Examined industrial IoT data ingestion and the ERP and API integrations.
+    fr: J’ai analysé l’ingestion des données IoT industrielles et les intégrations ERP et API.
+  - en: Contributed to network troubleshooting, including private-APN connectivity.
+    fr: J’ai participé au dépannage réseau, notamment à la connectivité par APN privé.
+  - en: Coordinated corrective interventions with suppliers.
+    fr: J’ai coordonné les interventions correctives avec les fournisseurs.
+  - en: Documented the technical findings and recommendations.
+    fr: J’ai documenté les constats techniques et les recommandations.
+
+outcome:
+  en: >-
+    On the eight migrated vehicles, the measured dataset reached 100% completeness compared with
+    onboard reference records, at about 14,000 records per truck per day. The data now supports
+    route verification, answers to residents’ enquiries and client reporting, with an estimated
+    saving of one to two hours per manual data extraction per truck.
+  fr: >-
+    Sur les huit véhicules migrés, le jeu de données mesuré a atteint 100 % de complétude par rapport
+    aux relevés de référence embarqués, avec environ 14 000 enregistrements par camion et par jour.
+    Ces données servent désormais à vérifier les tournées, à répondre aux demandes des habitants et
+    à établir les rapports clients, avec un gain estimé d’une à deux heures par extraction manuelle
+    et par camion.
+
+metrics:
+  - value: '42'
+    label: { en: vehicles in scope, fr: véhicules concernés }
+    context: { en: The municipal fleet whose data I investigated., fr: La flotte municipale dont j’ai étudié les données. }
+  - value: '8'
+    label: { en: vehicles migrated, fr: véhicules migrés }
+    context: { en: Moved to the new telematics set-up during my assignment., fr: Passés au nouveau dispositif télématique pendant ma mission. }
+  - value: { en: 100%, fr: 100 % }
+    label: { en: data completeness, fr: de complétude }
+    context: { en: "On the migrated vehicles, compared with onboard reference records.", fr: "Sur les véhicules migrés, par rapport aux relevés de référence embarqués." }
+  - value: { en: "~14,000", fr: ~14 000 }
+    label: { en: records per truck per day, fr: enregistrements par camion et par jour }
+    context: { en: Average on the migrated vehicles., fr: Moyenne sur les véhicules migrés. }
+
+diagrams:
+  - kind: flow
+    title: { en: A simplified view of the data chain, fr: "La chaîne de données, en version simplifiée" }
+    caption:
+      en: Generic architecture. Network addresses, configurations and vehicle identifiers are deliberately left out.
+      fr: Architecture générique. Adresses réseau, configurations et identifiants de véhicules sont volontairement omis.
+    steps:
+      - label: { en: Vehicle sensors, fr: Capteurs du véhicule }
+        detail: { en: "Position, RFID and onboard weighing", fr: "Position, RFID et pesage embarqué" }
+      - label: { en: Telematics, fr: Télématique }
+        detail: { en: AVL records sent over cellular networks, fr: Enregistrements AVL transmis par réseau cellulaire }
+      - label: { en: Data ingestion, fr: Ingestion des données }
+        detail: { en: Reception and validation over TCP/IP, fr: Réception et validation via TCP/IP }
+      - label: { en: Database, fr: Base de données }
+        detail: { en: Structured storage of routes and events, fr: Stockage structuré des tournées et des événements }
+      - label: { en: Operational reporting, fr: Rapports d’exploitation }
+        detail: { en: "Route replay, weighing events, enquiries", fr: "Relecture des tournées, pesées, réponses aux demandes" }
+
+details:
+  - title: { en: Vehicles and connectivity, fr: Véhicules et connectivité }
+    items: [Teltonika FMC640 / FMC650, Lantronix FOX3, GNSS, Cellular connectivity, Private APN, RFID, Industrial weighing systems]
+  - title: { en: Data and integration, fr: Données et intégration }
+    items: [TCP/IP, AVL telemetry, REST APIs, ERP integration, Data validation]
+  - title: { en: Tools, fr: Outils }
+    items: [Python, PostgreSQL, Linux, Network diagnostics]
+  - title: { en: What is not published here, fr: Ce qui n’est pas publié ici }
+    body:
+      en: Network addresses, credentials, server configurations, vehicle identifiers, supplier exchanges and municipal records stay confidential.
+      fr: Les adresses réseau, identifiants, configurations de serveurs, numéros de véhicules, échanges avec les fournisseurs et documents municipaux restent confidentiels.
+
+technologies: [Teltonika FMC640/FMC650, Lantronix FOX3, GNSS, TCP/IP, AVL telemetry, RFID, Python, PostgreSQL, Linux, REST APIs, ERP integration]
+skills:
+  - networking
+  - network-diagnostics
+  - debugging-performance
+  - operational-analytics
+  - python
+  - sql
+  - apis
+  - erp-integration
+  - testing-validation
+  - data-protection
+  - secure-design
+  - stakeholder-communication
+  - project-management
+  - resilience
+relatedProjects:
+  - decentralized-p2p-networking
+
+gallery: []
+documents:
+  - title: { en: Employment certificate, fr: Certificat de travail }
+    type: employment-certificate
+    visibility: on-request
+references:
+  availableOnRequest: true

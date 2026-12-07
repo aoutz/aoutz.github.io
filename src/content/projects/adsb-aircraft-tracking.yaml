@@ -1,0 +1,52 @@
+# Project 07 — ADS-B Aircraft Tracking
+order: 7
+title: { en: ADS-B Aircraft Tracking, fr: Suivi d’avions par ADS-B }
+category: software-systems
+when: { en: 6 months, fr: 6 mois }
+artwork: signal
+
+summary:
+  en: A Java application that decodes the messages broadcast by aircraft and shows their positions, headings and trajectories on a map.
+  fr: Une application Java qui décode les messages émis par les avions et affiche leur position, leur cap et leur trajectoire sur une carte.
+achievement:
+  en: Project grade 6/6
+  fr: Note de projet 6/6
+
+built:
+  en: >-
+    A Java application that decodes ADS-B messages, which aircraft broadcast about their identity
+    and position, and displays each aircraft on OpenStreetMap with its heading and trajectory.
+  fr: >-
+    Une application Java qui décode les messages ADS-B, par lesquels les avions annoncent leur
+    identité et leur position, et affiche chaque avion sur OpenStreetMap avec son cap et sa trajectoire.
+
+why:
+  en: >-
+    Messages can arrive incomplete or corrupted, and the map still has to show something correct
+    as it updates.
+  fr: >-
+    Les messages peuvent arriver incomplets ou corrompus, et la carte doit malgré tout afficher une
+    information correcte au fil des mises à jour.
+
+approach:
+  - en: Decoded raw ADS-B messages into aircraft positions and headings.
+    fr: J’ai décodé les messages ADS-B bruts en positions et caps d’avions.
+  - en: Implemented validation, error recovery and geographic rules.
+    fr: J’ai implémenté la validation, la récupération d’erreurs et des règles géographiques.
+  - en: Tested the application with Gradle and JUnit.
+    fr: J’ai testé l’application avec Gradle et JUnit.
+
+outcome:
+  en: The project received a grade of 6/6.
+  fr: Le projet a obtenu la note de 6/6.
+
+technologies: [Java, Real-time systems, OpenStreetMap, Gradle, JUnit]
+skills: [software-architecture, algorithms, testing-validation, data-visualisation]
+relatedProjects: [android-service-marketplace, low-latency-image-store]
+
+# Media you can add later: screenshots, map demonstration, documentation.
+cover: null
+gallery: []
+videos: []
+diagrams: []
+documents: []

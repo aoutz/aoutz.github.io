@@ -1,0 +1,49 @@
+# Project 04 — Decentralised P2P Networking
+order: 4
+title: { en: Decentralised P2P Networking, fr: Réseau pair-à-pair décentralisé }
+category: software-systems
+when: '2026'
+year: 2026
+artwork: network
+
+summary:
+  en: Peer-to-peer networking components in Go, from routing and gossip to ordered storage and asynchronous acknowledgements.
+  fr: Des composants réseau pair-à-pair en Go, du routage et du gossip au stockage ordonné et aux acquittements asynchrones.
+
+built:
+  en: >-
+    Distributed networking components in Go, where every node is a peer: peer routing, gossip and
+    rumour dissemination, ordered storage and asynchronous acknowledgement mechanisms.
+  fr: >-
+    Des composants réseau distribués en Go, où chaque nœud est un pair : routage entre pairs,
+    diffusion par gossip et rumeurs, stockage ordonné et mécanismes d’acquittement asynchrones.
+
+why:
+  en: >-
+    Without a central server, every node must cope with messages that arrive late, twice or not at
+    all. Getting that right depends on careful concurrency and thorough testing.
+  fr: >-
+    Sans serveur central, chaque nœud doit gérer des messages qui arrivent en retard, en double ou
+    pas du tout. Pour y parvenir, il faut une concurrence maîtrisée et des tests rigoureux.
+
+approach:
+  - en: Implemented peer routing and rumour propagation.
+    fr: J’ai implémenté le routage entre pairs et la propagation des rumeurs.
+  - en: Added ordered storage and asynchronous acknowledgements.
+    fr: J’ai ajouté le stockage ordonné et les acquittements asynchrones.
+  - en: Tested message delivery, shutdown behaviour, concurrency and race conditions with Go tests, the race detector and benchmarks.
+    fr: J’ai testé la livraison des messages, l’arrêt des nœuds, la concurrence et les conditions de course avec les tests Go, le détecteur de courses et des benchmarks.
+
+outcome:
+  en: The components were verified for message delivery, clean shutdown and race-free concurrency.
+  fr: Les composants ont été vérifiés pour la livraison des messages, l’arrêt propre et l’absence de conditions de course.
+
+technologies: [Go, Distributed systems, Concurrency, Networking, Go testing, Race detector, Benchmarking]
+skills: [distributed-systems, networking, concurrency, testing-validation, debugging-performance]
+relatedProjects: [low-latency-image-store]
+
+# Media you can add later: architecture diagram, approved repository link.
+cover: null
+gallery: []
+diagrams: []
+documents: []

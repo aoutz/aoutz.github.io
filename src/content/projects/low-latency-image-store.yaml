@@ -1,0 +1,42 @@
+# Project 05 — Low-Latency Image Store
+order: 5
+title: { en: Low-Latency Image Store, fr: Stockage d’images à faible latence }
+category: software-systems
+when: { en: 2 months, fr: 2 mois }
+artwork: storage
+
+summary:
+  en: A keyed image storage and retrieval service in C, tested for memory safety, latency and throughput under load.
+  fr: Un service de stockage et de récupération d’images par clé, écrit en C et testé en sécurité mémoire, latence et débit sous charge.
+
+built:
+  en: >-
+    A service written in C that stores images under keys and serves them back on request.
+  fr: >-
+    Un service écrit en C qui stocke des images sous une clé et les renvoie à la demande.
+
+why:
+  en: >-
+    In C, nothing protects a program from a memory fault or a malformed request. A service like
+    this has to be correct before it can be fast.
+  fr: >-
+    En C, rien ne protège un programme d’une erreur mémoire ou d’une requête mal formée. Un tel
+    service doit être correct avant de pouvoir être rapide.
+
+approach:
+  - en: Built request parsing and keyed storage, compiled with gcc and Makefiles.
+    fr: J’ai construit l’analyse des requêtes et le stockage par clé, compilés avec gcc et des Makefiles.
+  - en: Investigated memory faults with gdb and Valgrind.
+    fr: J’ai traqué les erreurs mémoire avec gdb et Valgrind.
+  - en: Measured throughput, latency and reliability under load with curl, wrk and ab.
+    fr: J’ai mesuré le débit, la latence et la fiabilité sous charge avec curl, wrk et ab.
+
+technologies: [C, gcc, Makefile, gdb, Valgrind, curl, wrk, ab]
+skills: [operating-systems, debugging-performance, testing-validation]
+relatedProjects: [decentralized-p2p-networking, compiler-runtime-semantics]
+
+# Media you can add later: benchmark charts, architecture diagram.
+cover: null
+gallery: []
+diagrams: []
+documents: []

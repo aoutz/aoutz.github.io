@@ -1,0 +1,91 @@
+# Experience 04 — AIR+ / FSRM / EPFL
+# Ongoing and occasional. Do not add outcomes until there are real ones to report.
+order: 4
+featured: false
+
+organisation: AIR+ · FSRM · EPFL
+organisationShort: AIR+
+organisationDetail:
+  en: Innovation network connecting industry and academia
+  fr: Réseau d’innovation entre industrie et monde académique
+role:
+  en: Regional Innovation Ambassador — Bernese Jura
+  fr: Ambassadeur régional de l’innovation — Jura bernois
+employment:
+  en: Occasional, representational role
+  fr: Mission ponctuelle de représentation
+location:
+  en: Grand Chasseral, Switzerland
+  fr: Grand Chasseral, Suisse
+startDate: '2026-08'
+endDate: null
+website:
+  url: https://fsrm.ch/site/
+  label: fsrm.ch
+
+logo: null
+cover: null
+artwork: outreach
+
+opening:
+  en: I enjoy meeting people who face practical challenges and exploring how research and technology might help them.
+  fr: J’aime rencontrer des personnes confrontées à des défis concrets et chercher comment la recherche et la technologie pourraient les aider.
+
+overview:
+  en: >-
+    Since August 2026, I have represented the AIR+ innovation network in the Bernese Jura. It is an
+    occasional role: I meet regional industrial companies, listen to the challenges they face and
+    explore whether EPFL researchers or students could help.
+  fr: >-
+    Depuis août 2026, je représente le réseau d’innovation AIR+ dans le Jura bernois. C’est une
+    mission ponctuelle : je rencontre des entreprises industrielles de la région, j’écoute les défis
+    qu’elles rencontrent et j’explore si des chercheurs ou des étudiants de l’EPFL pourraient les aider.
+
+challenge:
+  en: >-
+    Industrial companies in the Bernese Jura face technical and organisational innovation
+    challenges, while the research that could help them is often far from their daily work.
+  fr: >-
+    Les entreprises industrielles du Jura bernois font face à des défis d’innovation techniques et
+    organisationnels, alors que la recherche qui pourrait les aider reste souvent loin de leur
+    quotidien.
+
+responsibility:
+  en: >-
+    Help establish connections between regional businesses and the EPFL research and student community.
+  fr: >-
+    Contribuer à créer des liens entre les entreprises de la région et la communauté des chercheurs
+    et des étudiants de l’EPFL.
+
+actions:
+  - en: Take part in industry–academia outreach.
+    fr: Je participe à des actions de rapprochement entre industrie et monde académique.
+  - en: Meet companies to understand their challenges.
+    fr: Je rencontre des entreprises pour comprendre leurs défis.
+  - en: Explore possible connections with researchers and students.
+    fr: J’explore des liens possibles avec des chercheurs et des étudiants.
+  - en: Support discussions about practical innovation opportunities.
+    fr: J’accompagne des discussions sur des pistes d’innovation concrètes.
+
+outcome:
+  en: >-
+    This is an ongoing, occasional initiative, and it is still early. I will add concrete outcomes
+    here when there are some to report.
+  fr: >-
+    C’est une initiative en cours et ponctuelle, encore à ses débuts. J’ajouterai ici des résultats
+    concrets lorsqu’il y en aura.
+
+technologies: []
+skills:
+  - stakeholder-communication
+  - user-needs
+  - public-speaking
+  - agility
+relatedProjects:
+  - sme-digital-transformation
+  - industrial-remote-assistance
+
+gallery: []
+documents: []
+references:
+  availableOnRequest: false

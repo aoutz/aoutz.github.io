@@ -1,0 +1,88 @@
+# Project 08 — Android Service-Matching Platform
+order: 8
+featured: true
+featuredOrder: 3
+headline:
+  en: Winning EPFL Battle of the Apps.
+  fr: Remporter la Battle of the Apps de l’EPFL.
+
+title: { en: Android Service-Matching Platform, fr: Plateforme Android de mise en relation de services }
+category: product-business
+secondaryCategories: [software-systems, ai-data]
+when: { en: 6 months, fr: 6 mois }
+year: 2024
+artwork: mobile
+
+summary:
+  en: A two-sided Android marketplace that connects customers with service providers, and the winner of EPFL Battle of the Apps 2024.
+  fr: Une place de marché Android à deux faces qui met en relation clients et prestataires, lauréate de la Battle of the Apps 2024 de l’EPFL.
+achievement:
+  en: Winner — EPFL Battle of the Apps 2024
+  fr: Lauréat — Battle of the Apps 2024 de l’EPFL
+
+built:
+  en: >-
+    A two-sided mobile marketplace that connects customers with service providers. Each side has
+    its own journey, with authentication, push notifications and AI-assisted visual features built
+    on Gemini Vision.
+  fr: >-
+    Une place de marché mobile à deux faces qui met en relation clients et prestataires. Chaque
+    côté a son propre parcours, avec authentification, notifications push et fonctions visuelles
+    assistées par l’IA, basées sur Gemini Vision.
+
+why:
+  en: >-
+    A marketplace only works if both sides find it worth using, so each journey had to be designed
+    for the people on that side.
+  fr: >-
+    Une place de marché ne fonctionne que si les deux côtés y trouvent leur intérêt : chaque parcours
+    devait donc être pensé pour ses propres utilisateurs.
+
+approach:
+  - en: Built the customer and provider journeys in Kotlin with Jetpack Compose.
+    fr: J’ai construit les parcours client et prestataire en Kotlin avec Jetpack Compose.
+  - en: Used Firebase Authentication, Firestore and Cloud Functions for accounts, data and server-side logic.
+    fr: J’ai utilisé Firebase Authentication, Firestore et Cloud Functions pour les comptes, les données et la logique côté serveur.
+  - en: Delivered notifications through Firebase Cloud Messaging (FCM).
+    fr: J’ai mis en place les notifications avec Firebase Cloud Messaging (FCM).
+  - en: Integrated Gemini Vision, a pre-trained vision model, for the AI-assisted visual features.
+    fr: J’ai intégré Gemini Vision, un modèle de vision pré-entraîné, pour les fonctions visuelles assistées par l’IA.
+
+outcome:
+  en: The app won EPFL Battle of the Apps 2024.
+  fr: L’application a remporté la Battle of the Apps 2024 de l’EPFL.
+
+metrics:
+  - value: { en: 1st, fr: 1er }
+    label: { en: EPFL Battle of the Apps 2024, fr: Battle of the Apps 2024 de l’EPFL }
+  - value: '2'
+    label: { en: "user journeys, customer and provider", fr: "parcours, client et prestataire" }
+
+technologies: [Kotlin, Jetpack Compose, Firebase Authentication, Firestore, Cloud Functions, FCM, Gemini Vision]
+skills: [software-architecture, authentication, multimodal-ai, apis, user-needs]
+relatedProjects: [adsb-aircraft-tracking]
+
+diagrams:
+  - kind: flow
+    title: { en: How the app is put together, fr: Comment l’application est construite }
+    caption:
+      en: Simplified architecture.
+      fr: Architecture simplifiée.
+    steps:
+      - label: { en: Android app, fr: Application Android }
+        detail: { en: "Kotlin, Jetpack Compose", fr: "Kotlin, Jetpack Compose" }
+      - label: { en: Authentication, fr: Authentification }
+        detail: Firebase Authentication
+      - label: { en: Data and logic, fr: Données et logique }
+        detail: Firestore, Cloud Functions
+      - label: { en: Notifications, fr: Notifications }
+        detail: Firebase Cloud Messaging
+      - label: { en: Visual AI, fr: IA visuelle }
+        detail: Gemini Vision
+
+# Media you can add later: app screenshots, demo video, competition link, award evidence, app website.
+cover: null
+background: null
+gallery: []
+videos: []
+documents: []

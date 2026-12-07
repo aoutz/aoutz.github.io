@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DetailHero from '../components/DetailHero.astro';
+import Block from '../components/Block.astro';
+import Prose from '../components/Prose.astro';
+import MetricList from '../components/MetricList.astro';
+import GrowthVisual from '../components/GrowthVisual.astro';
+import Diagrams from '../components/Diagrams.astro';
+import DetailsList from '../components/DetailsList.astro';
+import CompetencyLinks from '../components/CompetencyLinks.astro';
+import Gallery from '../components/Gallery.astro';
+import Evidence from '../components/Evidence.astro';
+import RelatedList from '../components/RelatedList.astro';
+import OrgMark from '../components/OrgMark.astro';
+import { experienceHref, getExperiences, getProjects, projectHref, type Experience } from '../lib/content';
+import { formatRange, localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import { breadcrumbSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  entry: Experience;
+}
+const { lang, entry } = Astro.props;
+const d = entry.data;
+const t = useTranslations(lang);
+const path = experienceHref(entry.id);
+
+const all = await getExperiences();
+const position = all.findIndex((e) => e.id === entry.id);
+const prev = all[position - 1];
+const next = all[position + 1];
+const projects = await getProjects();
+const related = d.relatedProjects.map((r) => projects.find((p) => p.id === r.id)).filter((p) => p !== undefined);
+
+let n = 0;
+const num = () => pad(++n);
+const description = tr(d.overview, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${d.organisation} — ${tr(d.role, lang)} — Zyad Aoutir`}
+  description={description}
+  type="article"
+  jsonLd={breadcrumbSchema(lang, [
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.experience'), path: '/experience/' },
+    { name: d.organisation, path },
+  ])}
+>
+  <DetailHero
+    crumbs={[
+      { label: t('nav.experience'), href: localizePath('/experience/', lang) },
+      { label: pad(position + 1) },
+    ]}
+    title={tr(d.role, lang)}
+    subtitle={tr(d.organisationDetail, lang) || undefined}
+    image={d.cover ? { src: d.cover.src, alt: tr(d.cover.alt, lang), position: d.cover.position, credit: d.cover.credit } : null}
+    artwork={d.artwork}
+    meta={[
+      { label: t('exp.dates'), value: formatRange(d.startDate, d.endDate, lang) },
+      { label: t('exp.location'), value: tr(d.location, lang) },
+      { label: t('exp.type'), value: tr(d.employment, lang) },
+      ...(d.website ? [{ label: t('exp.website'), value: new URL(d.website.url).hostname.replace(/^www\./, ''), href: d.website.url }] : []),
+    ]}
+  >
+    <OrgMark slot="above" name={d.organisation} logo={d.logo} size="large" />
+  </DetailHero>
+
+  <section class="opening surface-white">
+    <div class="container grid-12">
+      <p class="quote opening-quote">{tr(d.opening, lang)}</p>
+      <p class="lead opening-overview">{description}</p>
+    </div>
+  </section>
+
+  <div class="surface-white case">
+    <div class="container">
+      <Block index={num()} title={t('exp.challenge')} id="challenge"><Prose text={tr(d.challenge, lang)} class="body-text" /></Block>
+      <Block index={num()} title={t('exp.responsibility')} id="responsibility"><Prose text={tr(d.responsibility, lang)} class="body-text" /></Block>
+      <Block index={num()} title={t('exp.actions')} id="actions">
+        <ul class="dash-list body-text">{d.actions.map((a) => <li>{tr(a, lang)}</li>)}</ul>
+      </Block>
+      <Block index={num()} title={t('exp.outcome')} id="outcome">
+        <Prose text={tr(d.outcome, lang)} class="body-text outcome" />
+        {d.note && <p class="note">{tr(d.note, lang)}</p>}
+      </Block>
+    </div>
+  </div>
+
+  {
+    (d.metrics.length > 0 || d.growth) && (
+      <section class="section--tight surface-off" aria-label={t('exp.outcome')}>
+        <div class="container stack">
+          <MetricList lang={lang} metrics={d.metrics} />
+          {d.growth && <GrowthVisual lang={lang} {...d.growth} />}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="surface-white">
+    <div class="container">
+      {
+        d.diagrams.length > 0 && (
+          <Block index={num()} title={t('proj.diagrams')} id="diagrams" wide>
+            <Diagrams lang={lang} diagrams={d.diagrams} />
+          </Block>
+        )
+      }
+      {
+        (d.details.length > 0 || d.technologies.length > 0) && (
+          <Block index={num()} title={t('exp.details')} id="details">
+            {d.technologies.length > 0 && (
+              <ul role="list" class="tech-list techs">
+                {d.technologies.map((x) => <li>{x}</li>)}
+              </ul>
+            )}
+            {d.details.length > 0 && <DetailsList lang={lang} items={d.details} />}
+          </Block>
+        )
+      }
+      {
+        d.skills.length > 0 && (
+          <Block index={num()} title={t('exp.competencies')} id="competencies">
+            <CompetencyLinks lang={lang} refs={d.skills} />
+          </Block>
+        )
+      }
+      {
+        d.gallery.length > 0 && (
+          <Block index={num()} title={t('proj.gallery')} id="gallery" wide>
+            <Gallery lang={lang} items={d.gallery} />
+          </Block>
+        )
+      }
+      <Block index={num()} title={t('evidence.title')} id="evidence">
+        <Evidence lang={lang} subject={d.organisation} website={d.website} documents={d.documents} referenceOnRequest={d.references.availableOnRequest} />
+      </Block>
+      {
+        related.length > 0 && (
+          <Block index={num()} title={t('proj.related')} id="related">
+            <RelatedList lang={lang} items={related.map((p) => ({ href: projectHref(p.id), title: tr(p.data.title, lang), meta: tr(p.data.when, lang) }))} />
+          </Block>
+        )
+      }
+    </div>
+  </div>
+
+  <nav class="pager surface-off" aria-label={t('exp.all')}>
+    <div class="container pager-inner">
+      {prev ? (
+        <a class="pager-link" href={localizePath(experienceHref(prev.id), lang)}>
+          <span class="label">← {t('exp.previous')}</span>
+          <span class="pager-title serif">{prev.data.organisation}</span>
+        </a>
+      ) : <span />}
+      <a class="arrow-link pager-all" href={localizePath('/experience/', lang)}>{t('exp.all')}</a>
+      {next ? (
+        <a class="pager-link pager-next" href={localizePath(experienceHref(next.id), lang)}>
+          <span class="label">{t('exp.next')} →</span>
+          <span class="pager-title serif">{next.data.organisation}</span>
+        </a>
+      ) : <span />}
+    </div>
+  </nav>
+</BaseLayout>
+
+<style>
+  .opening {
+    padding-block: clamp(64px, 8vw, 128px) clamp(24px, 3vw, 48px);
+  }
+  .opening-quote {
+    grid-column: 1 / -1;
+    max-width: 30ch;
+    position: relative;
+    padding-top: 2rem;
+  }
+  .opening-quote::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 56px;
+    height: 3px;
+    background: var(--blue);
+  }
+  .opening-overview {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+    max-width: 60ch;
+  }
+  @media (min-width: 900px) {
+    .opening-quote {
+      grid-column: 1 / span 9;
+    }
+    .opening-overview {
+      grid-column: 4 / span 8;
+    }
+  }
+  .case {
+    padding-bottom: 2rem;
+  }
+  :global(.body-text) {
+    font-size: 1.125rem;
+  }
+  :global(.outcome) {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+    line-height: 1.4;
+  }
+  .note {
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--blue-muted);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .stack {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .techs {
+    margin-bottom: 1.75rem;
+  }
+  .pager {
+    border-top: 1px solid var(--line);
+  }
+  .pager-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+  }
+  .pager-link {
+    display: grid;
+    gap: 0.35rem;
+    text-decoration: none;
+  }
+  .pager-next {
+    text-align: right;
+  }
+  .pager-title {
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.75rem);
+  }
+  .pager-link:hover .pager-title {
+    color: var(--blue);
+  }
+  @media (max-width: 700px) {
+    .pager-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager-all {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

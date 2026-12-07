@@ -1,0 +1,180 @@
+---
+/** Header for experience and project pages: optional background photograph, otherwise artwork. */
+import Artwork from './Artwork.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+
+interface Props {
+  crumbs: { label: string; href?: string }[];
+  title: string;
+  subtitle?: string;
+  meta: { label: string; value: string; href?: string }[];
+  image?: { src: string; alt: string; position: string; credit?: string } | null;
+  artwork: string;
+  variant?: 'standard' | 'workshop';
+}
+const { crumbs, title, subtitle, meta, image, artwork, variant = 'standard' } = Astro.props;
+---
+
+<header class:list={['dh', 'surface-navy', `dh--${variant}`, image && 'dh--photo']}>
+  <div class="dh-media" aria-hidden={image ? undefined : 'true'}>
+    {image ? <ResponsiveImage src={image.src} alt={image.alt} position={image.position} eager sizes="100vw" /> : <Artwork variant={artwork} tone="dark" />}
+  </div>
+  <span class="dh-shade" aria-hidden="true"></span>
+
+  <div class="container dh-inner">
+    <nav class="dh-crumbs" aria-label="Breadcrumb">
+      <ol role="list">
+        {
+          crumbs.map((c, i) => (
+            <li>
+              {c.href ? <a class="link" href={c.href}>{c.label}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="dh-body">
+      <slot name="above" />
+      <h1 class="h1 dh-title">{title}</h1>
+      {subtitle && <p class="dh-subtitle serif">{subtitle}</p>}
+      <slot />
+    </div>
+
+    {
+      meta.length > 0 && (
+        <dl class="dh-meta">
+          {meta.map((m) => (
+            <div>
+              <dt class="label">{m.label}</dt>
+              <dd>
+                {m.href ? (
+                  <a class="link" href={m.href} rel="noopener" target="_blank">
+                    {m.value} ↗
+                  </a>
+                ) : (
+                  m.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    {image?.credit && <p class="dh-credit">© {image.credit}</p>}
+  </div>
+</header>
+
+<style>
+  .dh {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .dh-media {
+    position: absolute;
+    inset: 0 0 0 42%;
+    z-index: -2;
+  }
+  .dh-media :global(svg),
+  .dh-media :global(img),
+  .dh-media :global(picture) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dh-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--navy) 42%, rgb(16 44 77 / 0.55) 62%, rgb(16 44 77 / 0.1) 100%);
+  }
+  .dh--photo .dh-media {
+    inset: 0;
+  }
+  .dh--photo .dh-shade {
+    background: linear-gradient(90deg, rgb(16 44 77 / 0.94) 0%, rgb(16 44 77 / 0.82) 45%, rgb(16 44 77 / 0.35) 100%);
+  }
+  .dh--workshop .dh-media {
+    inset: 0 0 0 36%;
+  }
+  @media (max-width: 899px) {
+    .dh-media {
+      inset: auto 0 0 0;
+      height: 46%;
+      opacity: 0.55;
+    }
+    .dh-shade {
+      background: linear-gradient(180deg, var(--navy) 50%, rgb(16 44 77 / 0.6) 100%);
+    }
+    .dh--photo .dh-media {
+      inset: 0;
+      height: auto;
+      opacity: 1;
+    }
+  }
+  .dh-inner {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(36px, 4vw, 56px) clamp(48px, 6vw, 88px);
+    min-height: min(78vh, 760px);
+    align-content: space-between;
+  }
+  .dh-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .dh-crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    opacity: 0.6;
+  }
+  .dh-crumbs a {
+    text-decoration: none;
+    color: var(--ink-2);
+  }
+  .dh-body {
+    max-width: 52rem;
+  }
+  .dh-title {
+    margin-top: 1.25rem;
+  }
+  .dh-subtitle {
+    margin-top: 1rem;
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+    line-height: 1.2;
+    font-style: italic;
+    color: var(--blue-muted);
+    max-width: 36ch;
+  }
+  .dh-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    border-top: 1px solid var(--line-strong);
+    max-width: 64rem;
+  }
+  .dh-meta > div {
+    padding: 1rem 1.25rem 0 0;
+  }
+  .dh-meta dd {
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+  .dh-meta a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .dh-credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 1rem;
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+</style>

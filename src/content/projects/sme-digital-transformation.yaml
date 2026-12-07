@@ -1,0 +1,57 @@
+# Project 10 — Digital Transformation of Swiss SMEs
+# Ongoing research. Do not add findings before they are published.
+order: 10
+title: { en: Digital Transformation of Swiss SMEs, fr: Transformation numérique des PME suisses }
+category: product-business
+when: { en: 2026 — ongoing, fr: 2026 — en cours }
+year: 2026
+status: ongoing
+context:
+  en: Research supervised by Prof. Hon. Philippe Wieser, EPFL
+  fr: Recherche supervisée par le Prof. hon. Philippe Wieser, EPFL
+artwork: adoption
+
+summary:
+  en: Ongoing research on why Swiss small and medium-sized enterprises adopt or resist new technology.
+  fr: Une recherche en cours sur les raisons pour lesquelles les PME suisses adoptent ou refusent les nouvelles technologies.
+
+built:
+  en: >-
+    A research project, supervised by Prof. Hon. Philippe Wieser at EPFL, on why Swiss SMEs adopt
+    or resist technology.
+  fr: >-
+    Un projet de recherche, supervisé par le Prof. hon. Philippe Wieser à l’EPFL, sur les raisons
+    pour lesquelles les PME suisses adoptent ou refusent la technologie.
+
+why:
+  en: >-
+    The research looks beyond the technology itself, at digital maturity, business workflows,
+    organisational change and operational constraints.
+  fr: >-
+    La recherche va au-delà de la technologie elle-même et s’intéresse à la maturité numérique, aux
+    processus métier, au changement organisationnel et aux contraintes opérationnelles.
+
+outcome:
+  en: The work is ongoing. Findings will appear here once they are published.
+  fr: Le travail est en cours. Les résultats paraîtront ici une fois publiés.
+
+technologies: [Qualitative research, Digital maturity, Organisational change]
+skills: [user-needs, digital-workflows]
+relatedProjects: [industrial-remote-assistance]
+
+diagrams:
+  - kind: flow
+    title: { en: What the research considers, fr: Ce que la recherche prend en compte }
+    caption:
+      en: Areas of study, not findings.
+      fr: Axes d’étude, pas des résultats.
+    steps:
+      - label: { en: Digital maturity, fr: Maturité numérique }
+      - label: { en: Business workflows, fr: Processus métier }
+      - label: { en: Organisational change, fr: Changement organisationnel }
+      - label: { en: Operational constraints, fr: Contraintes opérationnelles }
+
+# Media you can add later: reports, presentations, methodology diagrams, publications.
+cover: null
+gallery: []
+documents: []

@@ -1,0 +1,386 @@
+---
+/**
+ * Request form for documents marked "on request" (references, certificates…).
+ * Any link with [data-request] opens it. Without JavaScript those links stay plain mailto: links.
+ *
+ * Delivery is set in src/data/profile.ts → requests:
+ *   mailto     the visitor's email app opens with a prefilled message (no account needed)
+ *   web3forms  sent directly; you receive an email (needs web3formsKey)
+ *   formspree  sent directly; you receive an email (needs formspreeId)
+ */
+import { profile } from '../data/profile';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const { provider, web3formsKey, formspreeId } = profile.requests;
+const effective =
+  provider === 'web3forms' && web3formsKey ? 'web3forms' : provider === 'formspree' && formspreeId ? 'formspree' : 'mailto';
+const endpoint =
+  effective === 'web3forms'
+    ? 'https://api.web3forms.com/submit'
+    : effective === 'formspree'
+      ? `https://formspree.io/f/${formspreeId}`
+      : '';
+const service = effective === 'web3forms' ? 'Web3Forms' : 'Formspree';
+const privacy = effective === 'mailto' ? t('request.privacyMail') : t('request.privacyService').replace('{service}', service);
+---
+
+<dialog
+  id="request-dialog"
+  class="rq"
+  aria-labelledby="rq-title"
+  data-provider={effective}
+  data-endpoint={endpoint}
+  data-key={effective === 'web3forms' ? web3formsKey : undefined}
+  data-to={profile.email}
+  data-subject={t('request.subject')}
+  data-sending={t('request.sending')}
+  data-sent={t('request.sent')}
+  data-mail-opened={t('request.mailOpened')}
+  data-error={t('request.error')}
+  data-invalid={t('request.invalid')}
+  data-close-label={t('request.close')}
+  data-labels={JSON.stringify({
+    item: t('request.item'),
+    name: t('request.name'),
+    email: t('request.email'),
+    organisation: t('request.organisation'),
+    role: t('request.role'),
+    purpose: t('request.purpose'),
+    page: 'Page',
+  })}
+>
+  <div class="rq-head">
+    <p class="label">{t('request.item')}</p>
+    <button type="button" class="rq-close" data-close>
+      {t('request.close')}<span aria-hidden="true" class="rq-x"></span>
+    </button>
+  </div>
+  <h2 id="rq-title" class="rq-title h3">{t('request.title')}</h2>
+  <p class="rq-item" data-item-label></p>
+  <p class="rq-lead">{t('request.lead')}</p>
+
+  <form class="rq-form" novalidate>
+    <input type="hidden" name="item" />
+    <input type="hidden" name="page" />
+    <div class="rq-trap" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="rq-grid">
+      <label class="rq-field">
+        <span>{t('request.name')}</span>
+        <input name="name" type="text" required autocomplete="name" maxlength="120" />
+      </label>
+      <label class="rq-field">
+        <span>{t('request.email')}</span>
+        <input name="email" type="email" required autocomplete="email" maxlength="160" />
+      </label>
+      <label class="rq-field">
+        <span>{t('request.organisation')}</span>
+        <input name="organisation" type="text" required autocomplete="organization" maxlength="160" />
+      </label>
+      <label class="rq-field">
+        <span>{t('request.role')} <em>({t('request.optional')})</em></span>
+        <input name="role" type="text" autocomplete="organization-title" maxlength="120" />
+      </label>
+      <label class="rq-field rq-field--wide">
+        <span>{t('request.purpose')} <em>({t('request.optional')})</em></span>
+        <textarea name="purpose" rows="3" maxlength="1200" placeholder={t('request.purposeHint')}></textarea>
+      </label>
+    </div>
+
+    <p class="rq-privacy">{privacy}</p>
+    <p class="rq-status" role="status" aria-live="polite"></p>
+
+    <div class="rq-actions">
+      <button type="submit" class="btn btn--primary">
+        <span data-submit-label>{effective === 'mailto' ? t('request.submitMail') : t('request.submit')}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-close>{t('request.cancel')}</button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .rq {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border: 0;
+    border-top: 3px solid var(--blue);
+    background: var(--white);
+    color: var(--ink);
+    overflow: auto;
+  }
+  .rq::backdrop {
+    background: rgb(16 44 77 / 0.62);
+  }
+  .rq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .rq-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .rq-close:hover {
+    color: var(--ink);
+  }
+  .rq-x {
+    position: relative;
+    width: 14px;
+    height: 14px;
+  }
+  .rq-x::before,
+  .rq-x::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1.5px;
+    height: 100%;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .rq-x::after {
+    transform: rotate(-45deg);
+  }
+  .rq-title {
+    margin-top: 1rem;
+  }
+  .rq-item {
+    margin-top: 0.5rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .rq-lead {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+  .rq-form {
+    margin-top: 1.75rem;
+  }
+  .rq-grid {
+    display: grid;
+    gap: 1.1rem 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .rq-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rq-field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .rq-field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .rq-field em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .rq-field input,
+  .rq-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--off);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .rq-field textarea {
+    resize: vertical;
+  }
+  .rq-field input:focus-visible,
+  .rq-field textarea:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+    border-color: var(--blue);
+    background: var(--white);
+  }
+  .rq-field input[aria-invalid='true'] {
+    border-color: var(--navy);
+    box-shadow: inset 3px 0 0 var(--blue);
+  }
+  .rq-privacy {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    max-width: 60ch;
+  }
+  .rq-status {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .rq-status:empty {
+    display: none;
+  }
+  .rq-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .rq-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rq.is-done .rq-grid,
+  .rq.is-done .rq-privacy,
+  .rq.is-done .rq-lead,
+  .rq.is-done [type='submit'] {
+    display: none;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('request-dialog') as HTMLDialogElement | null;
+  if (dialog && typeof dialog.showModal === 'function') {
+    const form = dialog.querySelector('form')!;
+    const status = dialog.querySelector<HTMLElement>('.rq-status')!;
+    const itemLabel = dialog.querySelector<HTMLElement>('[data-item-label]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const submitLabel = submit.querySelector<HTMLElement>('[data-submit-label]')!;
+    const cancel = form.querySelector<HTMLButtonElement>('.btn--ghost')!;
+    const ds = dialog.dataset;
+    const labels = JSON.parse(ds.labels ?? '{}') as Record<string, string>;
+    const defaultSubmit = submitLabel.textContent ?? '';
+    const defaultCancel = cancel.textContent ?? '';
+    let trigger: HTMLElement | null = null;
+    let subject = '';
+
+    const fill = (template: string | undefined, values: Record<string, string>) =>
+      (template ?? '').replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
+
+    function reset() {
+      dialog!.classList.remove('is-done');
+      status.textContent = '';
+      submit.disabled = false;
+      submitLabel.textContent = defaultSubmit;
+      cancel.textContent = defaultCancel;
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-request]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        trigger = link;
+        reset();
+        const item = link.dataset.request ?? '';
+        subject = fill(ds.subject, { item, subject: link.dataset.subject ?? '' });
+        itemLabel.textContent = link.dataset.subject ? `${item} — ${link.dataset.subject}` : item;
+        (form.elements.namedItem('item') as HTMLInputElement).value = itemLabel.textContent;
+        (form.elements.namedItem('page') as HTMLInputElement).value = location.href;
+        dialog.showModal();
+        (form.elements.namedItem('name') as HTMLInputElement).focus();
+      });
+    });
+
+    dialog.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close(); // click on the backdrop
+    });
+    dialog.addEventListener('close', () => trigger?.focus());
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (String(data.get('website') ?? '')) return; // honeypot: silently ignore bots
+
+      const required = ['name', 'email', 'organisation'] as const;
+      let firstInvalid: HTMLInputElement | null = null;
+      for (const name of required) {
+        const input = form.elements.namedItem(name) as HTMLInputElement;
+        const ok = input.value.trim() !== '' && input.checkValidity();
+        if (ok) input.removeAttribute('aria-invalid');
+        else input.setAttribute('aria-invalid', 'true');
+        firstInvalid ??= ok ? null : input;
+      }
+      if (firstInvalid) {
+        status.textContent = ds.invalid ?? '';
+        firstInvalid.focus();
+        return;
+      }
+
+      const value = (k: string) => String(data.get(k) ?? '').trim();
+      const fields = ['item', 'name', 'email', 'organisation', 'role', 'purpose', 'page'];
+      const body = fields
+        .filter((k) => value(k))
+        .map((k) => `${labels[k] ?? k}: ${value(k)}`)
+        .join('\n');
+      const address = ds.to ?? '';
+
+      if (ds.provider === 'mailto') {
+        location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = fill(ds.mailOpened, { address });
+        dialog.classList.add('is-done');
+        cancel.textContent = ds.closeLabel ?? defaultCancel;
+        cancel.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submitLabel.textContent = ds.sending ?? '';
+      const payload: Record<string, string> = {
+        name: value('name'),
+        email: value('email'),
+        organisation: value('organisation'),
+        role: value('role'),
+        purpose: value('purpose'),
+        item: value('item'),
+        page: value('page'),
+      };
+      if (ds.provider === 'web3forms') {
+        Object.assign(payload, { access_key: ds.key ?? '', subject, from_name: 'Portfolio request', replyto: payload.email });
+      } else {
+        Object.assign(payload, { _subject: subject, _replyto: payload.email });
+      }
+      try {
+        const res = await fetch(ds.endpoint ?? '', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error('rejected');
+        status.textContent = fill(ds.sent, { email: payload.email });
+        dialog.classList.add('is-done');
+        form.reset();
+        cancel.textContent = ds.closeLabel ?? defaultCancel;
+        cancel.focus();
+      } catch {
+        status.textContent = fill(ds.error, { address });
+        submit.disabled = false;
+        submitLabel.textContent = defaultSubmit;
+      }
+    });
+  }
+</script>

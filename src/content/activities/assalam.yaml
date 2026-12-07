@@ -1,0 +1,14 @@
+# Activity — Association Assalam
+order: 2
+title: { en: Association Assalam, fr: Association Assalam }
+organisation: Association Assalam
+place: { en: "Meknès, Morocco", fr: "Meknès, Maroc" }
+body:
+  en: >-
+    I contributed to activities supporting young people, including theatre workshops and
+    educational support. I led theatre exercises for groups of about 10 to 15 young people.
+  fr: >-
+    J’ai participé à des activités au service des jeunes, notamment des ateliers de théâtre et du
+    soutien scolaire. J’ai animé des exercices de théâtre pour des groupes de 10 à 15 jeunes environ.
+skills: [public-speaking, stakeholder-communication]
+gallery: []

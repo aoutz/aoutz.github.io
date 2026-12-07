@@ -1,0 +1,45 @@
+---
+import { Picture } from 'astro:assets';
+import { resolveImage, isSvg } from '../lib/media';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  position?: string;
+  class?: string;
+  eager?: boolean;
+}
+const {
+  src,
+  alt,
+  sizes = '(min-width: 1360px) 1200px, 100vw',
+  widths = [480, 800, 1200, 1600, 2000],
+  position = '50% 50%',
+  class: className,
+  eager = false,
+} = Astro.props;
+const image = resolveImage(src);
+const usable = widths.filter((w) => w <= image.width);
+const finalWidths = usable.length ? usable : [image.width];
+---
+
+{
+  isSvg(src) ? (
+    <img src={image.src} alt={alt} width={image.width} height={image.height} class={className} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-position:${position}`} />
+  ) : (
+    <Picture
+      src={image}
+      alt={alt}
+      formats={['avif', 'webp']}
+      widths={finalWidths}
+      sizes={sizes}
+      class={className}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+      style={`object-position:${position}`}
+    />
+  )
+}

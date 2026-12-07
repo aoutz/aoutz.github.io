@@ -1,0 +1,15 @@
+# Activity — PAIRES
+# Never identify beneficiaries or describe their personal circumstances.
+order: 3
+title: PAIRES
+organisation: PAIRES
+place: { en: "Lausanne, Switzerland", fr: "Lausanne, Suisse" }
+body:
+  en: >-
+    I took part in an association that supports social connections and the integration of refugees
+    and asylum seekers in Lausanne.
+  fr: >-
+    J’ai participé à une association qui favorise les liens sociaux et l’intégration des personnes
+    réfugiées et requérantes d’asile à Lausanne.
+skills: [user-needs]
+gallery: []

@@ -1,0 +1,64 @@
+---
+import FlowDiagram from './FlowDiagram.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { tr } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import type { Experience, Project } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  diagrams: (Experience | Project)['data']['diagrams'];
+}
+const { lang, diagrams } = Astro.props;
+---
+
+<div class="diagrams">
+  {
+    diagrams.map((d) =>
+      d.kind === 'flow' ? (
+        <FlowDiagram lang={lang} title={d.title} caption={d.caption} steps={d.steps} />
+      ) : (
+        <figure class="diagram-image">
+          <div class="frame">
+            <ResponsiveImage src={d.image.src} alt={tr(d.image.alt, lang)} position={d.image.position} sizes="(min-width: 1360px) 1200px, 100vw" />
+          </div>
+          <figcaption>
+            <span class="h4">{tr(d.title, lang)}</span>
+            {d.caption && <span>{tr(d.caption, lang)}</span>}
+          </figcaption>
+        </figure>
+      ),
+    )
+  }
+</div>
+
+<style>
+  .diagrams {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .diagram-image {
+    margin: 0;
+  }
+  .frame {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: clamp(12px, 2vw, 28px);
+  }
+  .frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    justify-content: space-between;
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+  figcaption .h4 {
+    color: var(--ink);
+  }
+</style>

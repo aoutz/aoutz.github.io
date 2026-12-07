@@ -1,0 +1,257 @@
+---
+import { navigation } from '../data/navigation';
+import { profile } from '../data/profile';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { primaryCv } from '../lib/files';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  tone?: 'light' | 'dark';
+  alternates?: boolean;
+}
+const { lang, path, alternates = true } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const switchHref = localizePath(alternates ? path : '/', other);
+const cv = primaryCv(lang);
+
+const isCurrent = (navPath: string) => (navPath === '/' ? path === '/' : path.startsWith(navPath));
+---
+
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a class="brand" href={localizePath('/', lang)} aria-label={`${profile.name} — ${t('nav.home')}`}>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" fill="#102C4D"></rect>
+        <rect x="6" y="6" width="14" height="14" fill="#2764AE"></rect>
+        <rect x="12" y="12" width="14" height="14" fill="none" stroke="#9EBFE0" stroke-width="1.5"></rect>
+      </svg>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-label" data-open-label={t('nav.menu')} data-close-label={t('nav.close')}>{t('nav.menu')}</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label={t('nav.label')} data-nav>
+      <ul role="list" class="nav-list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a
+                class="nav-link link"
+                href={localizePath(item.path, lang)}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+              >
+                {t(item.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label={t('nav.language')}>
+          <span class="lang-current" aria-current="true" lang={lang}>{lang.toUpperCase()}</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a class="lang-other link" href={switchHref} hreflang={other} lang={other} aria-label={t('nav.switchTo')}>
+            {other.toUpperCase()}
+          </a>
+        </div>
+        {
+          cv && (
+            <a class="btn btn--primary btn--small cv" href={cv.href} download>
+              {t('nav.cv')}
+              <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--off);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: var(--header-h);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .mark {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .nav-list {
+    display: flex;
+    gap: clamp(1.1rem, 2.2vw, 2.25rem);
+  }
+  .nav-link {
+    font-size: 0.9375rem;
+    font-weight: 450;
+    color: var(--ink);
+  }
+  .nav-link[aria-current='page'] {
+    font-weight: 600;
+  }
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .lang-current {
+    color: var(--ink);
+  }
+  .lang-sep {
+    color: var(--ink-3);
+  }
+  .lang-other {
+    color: var(--ink-3);
+    padding: 0.5rem 0.1rem;
+  }
+  .lang-other:hover {
+    color: var(--ink);
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding-inline: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .menu-icon {
+      display: grid;
+      gap: 6px;
+      width: 22px;
+    }
+    .menu-icon span {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform var(--t) var(--ease);
+    }
+    [aria-expanded='true'] .menu-icon span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+    [aria-expanded='true'] .menu-icon span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2rem var(--gutter) 2.5rem;
+      background: var(--off);
+      border-top: 1px solid var(--line);
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity var(--t) var(--ease),
+        transform var(--t) var(--ease),
+        visibility 0s linear var(--t);
+    }
+    .nav.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--t) var(--ease),
+        transform var(--t) var(--ease);
+    }
+    .nav-list {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav-list li {
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-link {
+      display: block;
+      padding: 1rem 0;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      background: none;
+    }
+    .nav-tools {
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const label = toggle?.querySelector<HTMLElement>('.menu-label');
+  const mq = window.matchMedia('(max-width: 960px)');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (label) label.textContent = (open ? label.dataset.closeLabel : label.dataset.openLabel) ?? '';
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  mq.addEventListener('change', () => setOpen(false));
+</script>

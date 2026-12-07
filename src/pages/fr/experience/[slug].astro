@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ExperienceView from '../../../views/ExperienceView.astro';
+import { getExperiences, type Experience } from '../../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const entries = await getExperiences();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props as { entry: Experience };
+---
+
+<ExperienceView lang="fr" entry={entry} />

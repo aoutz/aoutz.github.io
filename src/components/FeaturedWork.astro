@@ -1,0 +1,265 @@
+---
+/**
+ * Featured stories: experiences and projects marked `featured: true`.
+ * Four editorial compositions are used in turn, so the stories never look like a grid of identical cards.
+ */
+import Artwork from './Artwork.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import SectionHeader from './SectionHeader.astro';
+import { getFeaturedStories, type Experience, type Project } from '../lib/content';
+import { localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import { categories } from '../data/skills';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const stories = await getFeaturedStories();
+const layouts = ['wide', 'offset', 'banner', 'compact'] as const;
+
+function view(s: (typeof stories)[number]) {
+  if (s.kind === 'experience') {
+    const d = (s.entry as Experience).data;
+    return {
+      kicker: d.organisation,
+      headline: tr(d.headline ?? d.role, lang),
+      text: tr(d.overview, lang),
+      metric: d.metrics[0],
+      artwork: d.artwork,
+      cover: d.cover,
+      tag: tr(d.role, lang),
+    };
+  }
+  const d = (s.entry as Project).data;
+  return {
+    kicker: tr(d.title, lang),
+    headline: tr(d.headline ?? d.title, lang),
+    text: tr(d.summary, lang),
+    metric: d.metrics[0],
+    artwork: d.artwork,
+    cover: d.cover ?? d.background,
+    tag: categories.find((c) => c.id === d.category)!.label[lang],
+  };
+}
+---
+
+<section id="work" class="featured surface-white section" aria-labelledby="featured-title">
+  <div class="container">
+    <SectionHeader index="02" eyebrow={t('featured.eyebrow')} title={t('featured.title')} id="featured-title" />
+
+    <ol role="list" class="stories">
+      {
+        stories.map((s, i) => {
+          const v = view(s);
+          const layout = layouts[i % layouts.length];
+          return (
+            <li class:list={['story', `story--${layout}`]} data-reveal>
+              <a class="story-media" href={localizePath(s.href, lang)} tabindex="-1" aria-hidden="true">
+                {v.cover ? (
+                  <ResponsiveImage src={v.cover.src} alt="" position={v.cover.position} sizes="(min-width: 1000px) 60vw, 100vw" />
+                ) : (
+                  <Artwork variant={v.artwork} tone={layout === 'banner' ? 'dark' : 'light'} />
+                )}
+              </a>
+              <div class="story-body">
+                <p class="story-meta">
+                  <span class="story-num">{pad(i + 1)}</span>
+                  <span>{v.kicker}</span>
+                </p>
+                <h3 class="h3 story-title">
+                  <a href={localizePath(s.href, lang)}>{v.headline}</a>
+                </h3>
+                <p class="story-tag">{v.tag}</p>
+                <p class="story-text">{v.text}</p>
+                {v.metric && (
+                  <p class="story-metric">
+                    <span class="num-figure">{tr(v.metric.value, lang)}</span>
+                    <span>{tr(v.metric.label, lang)}</span>
+                  </p>
+                )}
+                <span class="arrow-link story-cta" aria-hidden="true">
+                  {t('featured.read')} <span class="arrow">→</span>
+                </span>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="all">
+      <a class="btn btn--ghost" href={localizePath('/projects/', lang)}>
+        {t('featured.all')} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .stories {
+    display: grid;
+    gap: clamp(4rem, 9vw, 8.5rem);
+  }
+  .story {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 1.75rem;
+    align-items: end;
+  }
+  .story-media {
+    display: block;
+    overflow: hidden;
+    background: var(--blue-light);
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+  .story-media :global(svg),
+  .story-media :global(img),
+  .story-media :global(picture) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+  }
+  .story:hover .story-media :global(svg),
+  .story:hover .story-media :global(img) {
+    transform: scale(1.025);
+  }
+  .story-body {
+    grid-column: 1 / -1;
+  }
+  .story-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .story-num {
+    color: var(--accent);
+  }
+  .story-title {
+    margin-top: 0.9rem;
+    font-size: clamp(1.8rem, 1.3rem + 1.8vw, 3rem);
+    line-height: 1.05;
+  }
+  .story-title a {
+    text-decoration: none;
+  }
+  .story-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .story-title a:focus-visible {
+    outline: none;
+  }
+  .story:has(.story-title a:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 8px;
+  }
+  .story-tag {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+  .story-text {
+    margin-top: 1rem;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+  .story-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .story-metric .num-figure {
+    font-size: 2.4rem;
+    color: var(--ink);
+  }
+  .story-cta {
+    margin-top: 1.5rem;
+  }
+  .story:hover .story-cta .arrow {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 1000px) {
+    /* 01 — large image left, text right */
+    .story--wide .story-media {
+      grid-column: 1 / span 7;
+      aspect-ratio: 7 / 6;
+    }
+    .story--wide .story-body {
+      grid-column: 9 / -1;
+      padding-bottom: 1rem;
+    }
+    /* 02 — text left, shorter image right, offset down */
+    .story--offset .story-body {
+      grid-column: 1 / span 4;
+      grid-row: 1;
+      align-self: start;
+      padding-top: 2rem;
+    }
+    .story--offset .story-media {
+      grid-column: 6 / -1;
+      grid-row: 1;
+      aspect-ratio: 16 / 10;
+      margin-top: 5rem;
+    }
+    /* 03 — full-width banner with an overlapping text panel */
+    .story--banner .story-media {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      aspect-ratio: 21 / 9;
+    }
+    .story--banner .story-body {
+      grid-column: 1 / span 6;
+      grid-row: 1;
+      align-self: end;
+      position: relative;
+      z-index: 1;
+      margin: 0 0 -3rem 2.5rem;
+      padding: 2.25rem 2.5rem 2.5rem;
+      background: var(--white);
+      border-top: 3px solid var(--blue);
+    }
+    .story--banner {
+      margin-bottom: 3rem;
+    }
+    /* 04 — small square image, wide text */
+    .story--compact {
+      align-items: start;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--line-strong);
+    }
+    .story--compact .story-media {
+      grid-column: 1 / span 4;
+      aspect-ratio: 1;
+    }
+    .story--compact .story-body {
+      grid-column: 6 / -1;
+    }
+    .story--compact .story-title {
+      font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.6rem);
+    }
+  }
+  .all {
+    margin-top: clamp(4rem, 7vw, 6rem);
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>

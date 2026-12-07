@@ -1,0 +1,131 @@
+---
+/**
+ * Competencies cited by an item, grouped by category.
+ * Each category stays closed until clicked; each competency links to the "How I work" map.
+ */
+import { getEntries } from 'astro:content';
+import { domains } from '../data/skills';
+import { localizePath, tr, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  refs: { collection: 'competencies'; id: string }[];
+}
+const { lang, refs } = Astro.props;
+const t = useTranslations(lang);
+const entries = (await getEntries(refs)).filter(Boolean);
+const groups = domains
+  .map((d) => ({ ...d, items: entries.filter((c) => c.data.domain === d.id) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<div class="comp-groups">
+  {
+    groups.map((g) => (
+      <details class="cg">
+        <summary class="cg-toggle">
+          <span class="cg-label">{g.label[lang]}</span>
+          <span class="cg-count">{g.items.length}</span>
+          <span class="cg-mark" aria-hidden="true" />
+        </summary>
+        <ul role="list" class="comp-links">
+          {g.items.map((c) => (
+            <li>
+              <a class="link" href={`${localizePath('/', lang)}?skill=${c.id}#how-i-work`}>
+                {tr(c.data.label, lang)}
+                {c.data.mode === 'familiar' && <span class="cg-mode"> · {t('work.familiar')}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .comp-groups {
+    border-top: 1px solid var(--line-strong);
+  }
+  .cg {
+    border-bottom: 1px solid var(--line);
+  }
+  .cg-toggle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 24px;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .cg-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .cg-toggle:hover .cg-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .cg-count {
+    min-width: 1.6rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--blue-light);
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .cg-mark {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line-strong);
+  }
+  .cg-mark::before,
+  .cg-mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 1.5px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .cg-mark::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .cg[open] .cg-mark::after {
+    transform: translate(-50%, -50%);
+  }
+  .comp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    padding: 0 0 1.1rem;
+  }
+  .comp-links li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .comp-links li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+  }
+  .comp-links a {
+    text-decoration: none;
+  }
+  .cg-mode {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+</style>

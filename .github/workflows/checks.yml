@@ -1,0 +1,32 @@
+# Runs the same checks as the deployment, without publishing.
+# Use it on pull requests and work-in-progress branches.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Check internal links
+        run: npm run check:links
+      - name: Check media privacy
+        run: npm run check:media

@@ -1,0 +1,71 @@
+---
+import { tr, type Localized } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  metrics: { value: Localized; label: Localized; context?: Localized }[];
+  size?: 'large' | 'medium';
+}
+const { lang, metrics, size = 'large' } = Astro.props;
+---
+
+{
+  metrics.length > 0 && (
+    <dl class:list={['metrics', `metrics--${size}`]} style={`--count:${Math.min(metrics.length, 4)}`}>
+      {metrics.map((m) => (
+        <div class="metric">
+          <dt class="metric-label">{tr(m.label, lang)}</dt>
+          <dd class="metric-value num-figure">{tr(m.value, lang)}</dd>
+          {m.context && tr(m.context, lang) && <dd class="metric-context">{tr(m.context, lang)}</dd>}
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+  @media (min-width: 900px) {
+    .metrics {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    }
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .metric + .metric {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 899px) {
+    .metric + .metric {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  .metric-value {
+    order: -1;
+    font-size: clamp(2.6rem, 2rem + 2.2vw, 4rem);
+    color: var(--ink);
+  }
+  .metrics--medium .metric-value {
+    font-size: clamp(2.1rem, 1.7rem + 1.4vw, 3rem);
+  }
+  .metric-label {
+    margin-top: 0.75rem;
+    font-weight: 500;
+  }
+  .metric-context {
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+</style>

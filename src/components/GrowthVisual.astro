@@ -1,0 +1,141 @@
+---
+/**
+ * Shows a change between two known values only (no invented intermediate points).
+ * Visitors switch between the two states; without JavaScript the later state is shown.
+ */
+import { tr, type Localized } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: Localized;
+  unit: Localized;
+  from: { value: number; label: Localized };
+  to: { value: number; label: Localized };
+  caption?: Localized;
+}
+const { lang, title, unit, from, to, caption } = Astro.props;
+const max = Math.max(from.value, to.value);
+---
+
+<figure class="growth" data-growth data-state="to">
+  <figcaption class="growth-head">
+    <span class="h4">{tr(title, lang)}</span>
+    <span class="growth-toggle" role="group" aria-label={tr(title, lang)}>
+      <button type="button" data-set="from" aria-pressed="false">{tr(from.label, lang)}</button>
+      <button type="button" data-set="to" aria-pressed="true">{tr(to.label, lang)}</button>
+    </span>
+  </figcaption>
+
+  <div class="growth-body">
+    <p class="growth-figure num-figure" aria-live="polite">
+      <span class="v-from">{from.value}</span><span class="v-to">{to.value}</span>
+      <span class="growth-unit">{tr(unit, lang)}</span>
+    </p>
+    <ol role="list" class="squares" aria-hidden="true">
+      {
+        Array.from({ length: max }, (_, i) => (
+          <li class:list={['sq', i < from.value ? 'sq--from' : 'sq--to']} style={`--i:${i - from.value}`} />
+        ))
+      }
+    </ol>
+  </div>
+  {caption && <p class="growth-caption">{tr(caption, lang)}</p>}
+</figure>
+
+<style>
+  .growth {
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+  }
+  .growth-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  .growth-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+  }
+  .growth-toggle button {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    min-height: 44px;
+  }
+  .growth-toggle button + button {
+    border-left: 1px solid var(--line-strong);
+  }
+  .growth-toggle button[aria-pressed='true'] {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .growth-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.5rem 3rem;
+    margin-top: 2rem;
+  }
+  .growth-figure {
+    font-size: clamp(4rem, 3rem + 4vw, 7rem);
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .growth-unit {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  [data-state='to'] .v-from,
+  [data-state='from'] .v-to {
+    display: none;
+  }
+  .squares {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sq {
+    width: clamp(34px, 5vw, 56px);
+    aspect-ratio: 3 / 5;
+    background: var(--navy);
+    transition:
+      background-color 400ms var(--ease),
+      transform 400ms var(--ease);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  .sq--to {
+    background: var(--blue);
+  }
+  [data-state='from'] .sq--to {
+    background: transparent;
+    outline: 1px dashed var(--line-strong);
+    outline-offset: -1px;
+    transform: translateY(6px);
+    transition-delay: 0ms;
+  }
+  .growth-caption {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-growth]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-set]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        root.dataset.state = btn.dataset.set;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      }),
+    );
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ImpactTrack from '../components/ImpactTrack.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import CompetencyMap from '../components/CompetencyMap.astro';
+import ExperienceIndex from '../components/ExperienceIndex.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { personSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} path="/" title={t('meta.home')} description={t('meta.homeDescription')} type="profile" jsonLd={personSchema(lang)}>
+  <Hero lang={lang} />
+  <ImpactTrack lang={lang} />
+  <FeaturedWork lang={lang} />
+  <CompetencyMap lang={lang} index="03" />
+
+  <section class="section surface-off" aria-labelledby="xp-title">
+    <div class="container">
+      <SectionHeader index="04" eyebrow={t('exp.eyebrow')} title={t('exp.title')} lead={t('exp.lead')} id="xp-title" />
+      <ExperienceIndex lang={lang} />
+      <p class="more">
+        <a class="arrow-link" href={localizePath('/about/', lang)}>
+          {t('about.education')} · {t('about.title')} <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <ContactBlock lang={lang} index="05" />
+</BaseLayout>
+
+<style>
+  .more {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>

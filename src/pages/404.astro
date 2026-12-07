@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Artwork from '../components/Artwork.astro';
+---
+
+<BaseLayout lang="en" path="/404/" title="Page not found — Zyad Aoutir" description="This page does not exist." noindex alternates={false}>
+  <section class="nf surface-off">
+    <div class="container grid-12 nf-grid">
+      <div class="nf-text">
+        <p class="eyebrow"><span class="num">404</span><span>Not found · Introuvable</span></p>
+        <h1 class="h1 nf-title">This page does not exist.</h1>
+        <p class="lead" lang="fr">Cette page n’existe pas.</p>
+        <p class="nf-lead">The link may be outdated, or the page may have moved.</p>
+        <div class="nf-actions">
+          <a class="btn btn--primary" href="/">Return to the homepage <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/fr/" lang="fr">Revenir à l’accueil <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="nf-art" aria-hidden="true"><Artwork variant="trajectory" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: clamp(64px, 10vw, 160px);
+  }
+  .nf-grid {
+    row-gap: 3rem;
+    align-items: center;
+  }
+  .nf-text {
+    grid-column: 1 / -1;
+  }
+  .nf-art {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  @media (min-width: 1000px) {
+    .nf-text {
+      grid-column: 1 / span 7;
+    }
+    .nf-art {
+      grid-column: 8 / -1;
+    }
+  }
+  .nf-title {
+    margin-block: 1.5rem 1rem;
+  }
+  .nf-lead {
+    margin-top: 1rem;
+    color: var(--ink-2);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

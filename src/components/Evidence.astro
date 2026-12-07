@@ -1,0 +1,201 @@
+---
+/**
+ * Evidence and documents: official websites, public files, links and items available on request.
+ * Nothing is listed unless it is configured in the content file.
+ */
+import RequestDialog from './RequestDialog.astro';
+import { profile } from '../data/profile';
+import { tr, useTranslations, type Localized } from '../i18n/utils';
+import { evidenceLabels, type EvidenceType } from '../lib/evidence';
+import type { Lang } from '../i18n/ui';
+
+interface Doc {
+  title: Localized;
+  type: EvidenceType;
+  visibility: 'public' | 'on-request';
+  file?: string;
+  url?: string;
+  note?: Localized;
+  preview: boolean;
+}
+interface Props {
+  lang: Lang;
+  subject: string;
+  website?: { url: string; label?: Localized };
+  documents: Doc[];
+  referenceOnRequest?: boolean;
+}
+const { lang, subject, website, documents, referenceOnRequest = false } = Astro.props;
+const t = useTranslations(lang);
+
+const rows: Doc[] = [
+  ...(website
+    ? [{ title: website.label ?? new URL(website.url).hostname, type: 'official-website' as const, visibility: 'public' as const, url: website.url, preview: false }]
+    : []),
+  ...documents,
+];
+const mail = (title: string) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(`${title} — ${subject}`)}`;
+const hasAny = rows.length > 0 || referenceOnRequest;
+const needsForm = referenceOnRequest || rows.some((d) => d.visibility === 'on-request');
+---
+
+{
+  hasAny && (
+    <ul role="list" class="evidence">
+      {rows.map((d, i) => {
+        const title = tr(d.title, lang);
+        const isPdf = d.file?.toLowerCase().endsWith('.pdf');
+        return (
+          <li class="ev">
+            <span class="ev-type label">{evidenceLabels[d.type][lang]}</span>
+            <span class="ev-title">
+              {title}
+              {d.note && <span class="ev-note">{tr(d.note, lang)}</span>}
+            </span>
+            <span class="ev-actions">
+              {d.visibility === 'on-request' ? (
+                <>
+                  <span class="ev-status">{t('evidence.onRequest')}</span>
+                  <a class="arrow-link" href={mail(title)} data-request={title} data-subject={subject}>
+                    {t('evidence.request')} <span class="arrow" aria-hidden="true">→</span>
+                    <span class="sr-only">{title}</span>
+                  </a>
+                </>
+              ) : d.file ? (
+                <>
+                  {isPdf && d.preview && (
+                    <button type="button" class="ev-btn" aria-expanded="false" aria-controls={`pdf-${subject}-${i}`.replace(/\W+/g, '-')} data-pdf={d.file} data-show={t('evidence.preview')} data-hide={t('evidence.hidePreview')}>
+                      {t('evidence.preview')}
+                    </button>
+                  )}
+                  <a class="arrow-link" href={d.file} target="_blank" rel="noopener">
+                    {t('evidence.open')} <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="arrow-link" href={d.file} download>
+                    {t('evidence.download')} <span class="arrow" aria-hidden="true">↓</span>
+                  </a>
+                </>
+              ) : (
+                d.url && (
+                  <a class="arrow-link" href={d.url} rel="noopener" target="_blank">
+                    {t('evidence.visit')} <span class="arrow" aria-hidden="true">↗</span>
+                    <span class="sr-only">{title}</span>
+                  </a>
+                )
+              )}
+            </span>
+            {isPdf && d.preview && d.visibility === 'public' && (
+              <div class="pdf" id={`pdf-${subject}-${i}`.replace(/\W+/g, '-')} hidden data-fallback={t('evidence.pdfFallback')} data-open={t('evidence.open')} />
+            )}
+          </li>
+        );
+      })}
+      {referenceOnRequest && (
+        <li class="ev">
+          <span class="ev-type label">{t('evidence.reference')}</span>
+          <span class="ev-title">
+            {t('evidence.reference')}
+            <span class="ev-note">{t('evidence.referenceNote')}</span>
+          </span>
+          <span class="ev-actions">
+            <span class="ev-status">{t('evidence.onRequest')}</span>
+            <a class="arrow-link" href={mail(t('evidence.reference'))} data-request={t('evidence.reference')} data-subject={subject}>
+              {t('evidence.request')} <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only">{t('evidence.reference')}</span>
+            </a>
+          </span>
+        </li>
+      )}
+    </ul>
+  )
+}
+{needsForm && <RequestDialog lang={lang} />}
+
+<style>
+  .evidence {
+    border-top: 1px solid var(--line-strong);
+  }
+  .ev {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem 2rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .ev {
+      grid-template-columns: 14rem minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
+  }
+  .ev-title {
+    font-weight: 500;
+  }
+  .ev-note {
+    display: block;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .ev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  .ev-status {
+    color: var(--ink-3);
+  }
+  .ev-btn {
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .pdf {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+  }
+  .pdf :global(object) {
+    display: block;
+    width: 100%;
+    height: min(80vh, 900px);
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+  }
+  .pdf :global(p) {
+    padding: 1rem;
+    border: 1px solid var(--line);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-pdf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+      if (!panel) return;
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      if (!open && !panel.firstChild) {
+        const file = btn.dataset.pdf!;
+        const obj = document.createElement('object');
+        obj.data = file;
+        obj.type = 'application/pdf';
+        obj.setAttribute('aria-label', btn.closest('li')?.querySelector('.ev-title')?.textContent?.trim() ?? 'PDF');
+        const fallback = document.createElement('p');
+        fallback.append(`${panel.dataset.fallback} `);
+        const link = document.createElement('a');
+        link.href = file;
+        link.textContent = panel.dataset.open ?? 'Open';
+        fallback.append(link);
+        obj.append(fallback);
+        panel.append(obj);
+      }
+      panel.hidden = open;
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.textContent = (open ? btn.dataset.show : btn.dataset.hide) ?? '';
+    });
+  });
+</script>

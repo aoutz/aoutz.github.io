@@ -1,0 +1,133 @@
+---
+/** Ruled index of experiences: dates, organisation, role. `detailed` adds the overview. */
+import OrgMark from './OrgMark.astro';
+import { experienceHref, getExperiences } from '../lib/content';
+import { formatRange, localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  detailed?: boolean;
+}
+const { lang, detailed = false } = Astro.props;
+const t = useTranslations(lang);
+const experiences = await getExperiences();
+---
+
+<ol role="list" class:list={['xp', detailed && 'xp--detailed']}>
+  {
+    experiences.map((e, i) => (
+      <li class="xp-row" data-reveal>
+        <a href={localizePath(experienceHref(e.id), lang)} class="xp-link">
+          <span class="xp-num">{pad(i + 1)}</span>
+          <span class="xp-dates">{formatRange(e.data.startDate, e.data.endDate, lang)}</span>
+          <span class="xp-main">
+            <OrgMark name={e.data.organisation} logo={e.data.logo} />
+            <span class="xp-role">{tr(e.data.role, lang)}</span>
+            {detailed && <span class="xp-opening">{tr(e.data.opening, lang)}</span>}
+            {detailed && <span class="xp-overview">{tr(e.data.overview, lang)}</span>}
+            <span class="xp-meta">
+              {tr(e.data.employment, lang)} · {tr(e.data.location, lang)}
+            </span>
+          </span>
+          <span class="xp-cta">
+            <span class="sr-only">{t('exp.read')}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .xp {
+    border-top: 1px solid var(--line-strong);
+  }
+  .xp-link {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background-color var(--t) var(--ease);
+  }
+  .xp-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    padding-top: 0.3rem;
+  }
+  .xp-dates {
+    grid-column: 2;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .xp-main {
+    grid-column: 2;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .xp-role {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .xp-opening {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--blue);
+    max-width: 48ch;
+  }
+  .xp-overview {
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .xp-meta {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+  .xp-cta {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+  .xp-cta .arrow {
+    display: inline-block;
+    transition: transform var(--t) var(--ease);
+  }
+  .xp-link:hover .arrow {
+    transform: translateX(6px);
+  }
+  .xp-link:hover .xp-role {
+    color: var(--blue);
+  }
+  @media (min-width: 900px) {
+    .xp-link {
+      grid-template-columns: 3rem 12rem minmax(0, 1fr) 3rem;
+      gap: 2rem;
+      padding: 2.25rem 0;
+    }
+    .xp-dates {
+      grid-column: 2;
+      padding-top: 0.15rem;
+    }
+    .xp-main {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .xp-cta {
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: end;
+    }
+  }
+</style>

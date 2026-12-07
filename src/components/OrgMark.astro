@@ -1,0 +1,72 @@
+---
+/** Organisation logo if one was uploaded, otherwise a typographic mark. Logos are never invented. */
+import ResponsiveImage from './ResponsiveImage.astro';
+
+interface Props {
+  name: string;
+  logo?: string | null;
+  size?: 'small' | 'large';
+}
+const { name, logo, size = 'small' } = Astro.props;
+---
+
+<span class:list={['org', `org--${size}`]}>
+  {
+    logo ? (
+      <span class="org-logo">
+        <ResponsiveImage src={logo} alt={`${name} logo`} widths={[160, 320]} sizes="160px" />
+      </span>
+    ) : (
+      <span class="org-type" aria-hidden="true">
+        <span class="org-square" />
+      </span>
+    )
+  }
+  <span class="org-name">{name}</span>
+</span>
+
+<style>
+  .org {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .org--large {
+    font-size: 0.9375rem;
+  }
+  .org-logo {
+    display: block;
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    padding: 4px;
+  }
+  .org--large .org-logo {
+    width: 56px;
+    height: 56px;
+  }
+  .org-logo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .org-type {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid currentColor;
+    position: relative;
+  }
+  .org-square {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+  }
+</style>

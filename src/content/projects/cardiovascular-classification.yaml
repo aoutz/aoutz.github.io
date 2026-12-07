@@ -1,0 +1,65 @@
+# Project 03 — Cardiovascular Disease Classification
+order: 3
+title: { en: Cardiovascular Disease Classification, fr: Classification de maladies cardiovasculaires }
+category: ai-data
+when: '2025'
+year: 2025
+context: { en: Academic machine-learning project, fr: Projet académique d’apprentissage automatique }
+artwork: matrix
+
+summary:
+  en: A comparison of classifiers that predict heart-disease indicators from public health-survey data.
+  fr: Une comparaison de classifieurs qui prédisent des indicateurs de maladie cardiaque à partir de données publiques d’enquête de santé.
+achievement:
+  en: 0.6849 validation macro-F1
+  fr: Macro-F1 de 0,6849 en validation
+
+built:
+  en: >-
+    Classifiers trained on about 437,500 records and 321 features from the 2015 Behavioral Risk
+    Factor Surveillance System (BRFSS), a public health survey run by the US CDC.
+  fr: >-
+    Des classifieurs entraînés sur environ 437 500 enregistrements et 321 variables issus du
+    Behavioral Risk Factor Surveillance System (BRFSS) 2015, une enquête de santé publique menée
+    par le CDC américain.
+
+why:
+  en: >-
+    Heart disease is relatively rare among survey respondents, so plain accuracy is misleading. The
+    project used macro-F1, which gives both classes equal weight.
+  fr: >-
+    La maladie cardiaque est relativement rare parmi les répondants : la simple précision serait
+    trompeuse. Le projet utilise le macro-F1, qui donne le même poids aux deux classes.
+
+approach:
+  - en: Compared regularised logistic regression with multilayer perceptron (MLP) classifiers.
+    fr: J’ai comparé une régression logistique régularisée et des classifieurs perceptron multicouche (MLP).
+  - en: Tuned hyperparameters, dropout and the classification threshold.
+    fr: J’ai ajusté les hyperparamètres, le dropout et le seuil de classification.
+
+outcome:
+  en: >-
+    After tuning, validation macro-F1 reached 0.6849.
+  fr: >-
+    Après ajustement, le macro-F1 en validation a atteint 0,6849.
+
+note:
+  en: An academic machine-learning exercise, not a clinically validated diagnostic tool.
+  fr: Un exercice académique d’apprentissage automatique, pas un outil de diagnostic validé cliniquement.
+
+metrics:
+  - value: { en: '0.6849', fr: "0,6849" }
+    label: { en: validation macro-F1, fr: macro-F1 en validation }
+  - value: { en: "~437,500", fr: ~437 500 }
+    label: { en: records, fr: enregistrements }
+  - value: '321'
+    label: { en: features, fr: variables }
+
+technologies: [Python, Logistic regression, Regularisation, MLP, Hyperparameter tuning, Threshold tuning]
+skills: [machine-learning, model-evaluation, python]
+relatedProjects: [nlp-sentiment-classification, embodied-ai-navigation]
+
+cover: null
+gallery: []
+diagrams: []
+documents: []

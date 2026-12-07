@@ -1,0 +1,61 @@
+# Project 06 — Compiler & Runtime Semantics
+order: 6
+title: { en: "Compiler & Runtime Semantics", fr: Compilateur et sémantique d’exécution }
+category: software-systems
+when: '2026'
+year: 2026
+artwork: compiler
+
+summary:
+  en: Lazy evaluation for the L3 language, from compiler desugaring to runtime checks in the virtual machine.
+  fr: L’évaluation paresseuse pour le langage L3, de la transformation dans le compilateur aux vérifications dans la machine virtuelle.
+
+built:
+  en: >-
+    Lazy evaluation in L3, a small functional language: promise blocks whose value is computed only
+    when it is first needed, then remembered. I implemented them with memoised thunks and
+    force-once semantics.
+  fr: >-
+    L’évaluation paresseuse dans L3, un petit langage fonctionnel : des blocs « promesse » dont la
+    valeur n’est calculée qu’au premier besoin, puis mémorisée. Je les ai implémentés avec des
+    thunks mémoïsés et une sémantique d’évaluation unique.
+
+why:
+  en: >-
+    Lazy evaluation changes when code runs. Implementing it touches several stages of a compiler,
+    from the syntax tree to the virtual machine.
+  fr: >-
+    L’évaluation paresseuse change le moment où le code s’exécute. L’implémenter touche plusieurs
+    étapes du compilateur, de l’arbre syntaxique à la machine virtuelle.
+
+approach:
+  - en: Desugared promise blocks into memoised thunks.
+    fr: J’ai traduit les blocs promesse en thunks mémoïsés.
+  - en: Extended the continuation-passing-style (CPS) transformations.
+    fr: J’ai étendu les transformations en style par passage de continuations (CPS).
+  - en: Added virtual-machine runtime checks to enforce force-once semantics.
+    fr: J’ai ajouté des vérifications à l’exécution dans la machine virtuelle pour garantir qu’une promesse n’est évaluée qu’une fois.
+
+technologies: [Compiler construction, Desugaring, CPS transformation, Runtime semantics, Virtual machines, Testing]
+skills: [software-architecture, algorithms, testing-validation]
+relatedProjects: [low-latency-image-store]
+
+# Media you can add later: compiler pipeline diagram, approved technical report.
+cover: null
+gallery: []
+diagrams:
+  - kind: flow
+    title: { en: Where lazy evaluation enters the compiler, fr: Où l’évaluation paresseuse entre dans le compilateur }
+    caption:
+      en: Simplified pipeline. Only the stages relevant to this project are shown.
+      fr: Chaîne simplifiée. Seules les étapes concernées par ce projet sont représentées.
+    steps:
+      - label: { en: Source, fr: Source }
+        detail: { en: Promise blocks in L3, fr: Blocs promesse en L3 }
+      - label: { en: Desugaring, fr: Désucrage }
+        detail: { en: Promises become memoised thunks, fr: Les promesses deviennent des thunks mémoïsés }
+      - label: { en: CPS transformation, fr: Transformation CPS }
+        detail: { en: Control flow made explicit, fr: Flot de contrôle rendu explicite }
+      - label: { en: Virtual machine, fr: Machine virtuelle }
+        detail: { en: "Runtime checks, force once", fr: "Vérifications, évaluation unique" }
+documents: []

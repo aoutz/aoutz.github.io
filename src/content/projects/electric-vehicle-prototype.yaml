@@ -1,0 +1,75 @@
+# Project 11 — Electric Vehicle Prototype (a dune buggy)
+# Not a completed or operational vehicle: keep the wording accurate.
+order: 11
+title: { en: Electric Vehicle Prototype, fr: Prototype de véhicule électrique }
+category: personal-engineering
+when: { en: 2020 · age 16, fr: 2020 · à 16 ans }
+year: 2020
+status: paused
+layout: workshop
+artwork: blueprint
+
+opening:
+  en: Before studying computer science, I wanted to understand how things were built with my own hands.
+  fr: Avant d’étudier l’informatique, je voulais comprendre comment les choses se construisent, de mes propres mains.
+
+summary:
+  en: At 16, I designed and fabricated the tubular chassis of an electric off-road vehicle, a dune buggy.
+  fr: À 16 ans, j’ai conçu et fabriqué le châssis tubulaire d’un véhicule électrique tout-terrain, un buggy.
+
+built:
+  en: >-
+    A tubular chassis about 2.78 metres long and weighing more than 140 kg, designed and fabricated
+    over three months.
+  fr: >-
+    Un châssis tubulaire d’environ 2,78 mètres de long et de plus de 140 kg, conçu et fabriqué en
+    trois mois.
+
+approach:
+  - en: Learned welding, metal forming and suspension work alongside workshop operators.
+    fr: J’ai appris la soudure, le formage du métal et le travail des suspensions aux côtés d’opérateurs d’atelier.
+  - en: Investigated electric motor and battery sourcing with overseas suppliers.
+    fr: J’ai étudié l’approvisionnement en moteur électrique et en batteries auprès de fournisseurs à l’étranger.
+
+outcome:
+  en: >-
+    The chassis was built, but the project was paused because of my studies and budget constraints.
+    The prototype never became a complete, working electric vehicle.
+  fr: >-
+    Le châssis a été construit, mais le projet a été mis en pause à cause de mes études et de
+    contraintes budgétaires. Le prototype n’est jamais devenu un véhicule électrique complet et
+    fonctionnel.
+
+specs:
+  - value: { en: 2.78 m, fr: "2,78 m" }
+    label: { en: chassis length, fr: longueur du châssis }
+    context: { en: Approximate, fr: Approximative }
+  - value: 140+ kg
+    label: { en: chassis weight, fr: poids du châssis }
+  - value: '3'
+    label: { en: months of design and fabrication, fr: mois de conception et de fabrication }
+  - value: '16'
+    label: { en: my age at the time, fr: mon âge à l’époque }
+
+timeline:
+  - label: { en: Design, fr: Conception }
+    detail: { en: Chassis geometry and tube layout, fr: Géométrie du châssis et disposition des tubes }
+  - label: { en: Fabrication, fr: Fabrication }
+    detail: { en: "About three months of welding, forming and suspension work in the workshop", fr: "Environ trois mois de soudure, de formage et de suspensions en atelier" }
+  - label: { en: Sourcing, fr: Approvisionnement }
+    detail: { en: Motor and battery research with overseas suppliers, fr: Recherche de moteur et de batteries auprès de fournisseurs à l’étranger }
+  - label: { en: Paused, fr: En pause }
+    detail: { en: Studies and budget came first, fr: Les études et le budget sont passés en premier }
+
+technologies: [Welding, Metal forming, Suspension, Tubular chassis design, Supplier sourcing]
+skills: [creative-thinking, resilience]
+relatedProjects: []
+
+# Media you can add later: construction photographs, plans, before/after comparisons.
+# Photos go in src/assets/images/projects/electric-vehicle-prototype/
+cover: null
+background: null
+gallery: []
+comparisons: []
+diagrams: []
+documents: []

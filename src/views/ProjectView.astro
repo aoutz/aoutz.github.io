@@ -1,0 +1,403 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DetailHero from '../components/DetailHero.astro';
+import Block from '../components/Block.astro';
+import Prose from '../components/Prose.astro';
+import MetricList from '../components/MetricList.astro';
+import Diagrams from '../components/Diagrams.astro';
+import DetailsList from '../components/DetailsList.astro';
+import CompetencyLinks from '../components/CompetencyLinks.astro';
+import Gallery from '../components/Gallery.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import Evidence from '../components/Evidence.astro';
+import RelatedList from '../components/RelatedList.astro';
+import { categories } from '../data/skills';
+import { experienceHref, experiencesForProject, projectHref, relatedProjectsFor, type Project } from '../lib/content';
+import { formatRange, localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import { breadcrumbSchema, creativeWorkSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  entry: Project;
+}
+const { lang, entry } = Astro.props;
+const d = entry.data;
+const t = useTranslations(lang);
+const path = projectHref(entry.id);
+const workshop = d.layout === 'workshop';
+const title = tr(d.title, lang);
+const category = categories.find((c) => c.id === d.category)!;
+
+const [relatedProjects, relatedExperiences] = await Promise.all([relatedProjectsFor(entry), experiencesForProject(entry.id)]);
+const heroImage = d.background ?? d.cover;
+
+let n = 0;
+const num = () => pad(++n);
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${title} — Zyad Aoutir`}
+  description={tr(d.summary, lang)}
+  type="article"
+  jsonLd={[
+    creativeWorkSchema({ lang, path, name: title, description: tr(d.summary, lang), year: d.year, keywords: d.technologies }),
+    breadcrumbSchema(lang, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.projects'), path: '/projects/' },
+      { name: title, path },
+    ]),
+  ]}
+>
+  <DetailHero
+    variant={workshop ? 'workshop' : 'standard'}
+    crumbs={[
+      { label: t('nav.projects'), href: localizePath('/projects/', lang) },
+      { label: category.label[lang], href: `${localizePath('/projects/', lang)}?category=${category.id}` },
+    ]}
+    title={title}
+    subtitle={tr(d.opening, lang) || undefined}
+    image={heroImage ? { src: heroImage.src, alt: tr(heroImage.alt, lang), position: heroImage.position, credit: heroImage.credit } : null}
+    artwork={d.artwork}
+    meta={[
+      { label: lang === 'fr' ? 'Catégorie' : 'Category', value: category.label[lang] },
+      { label: lang === 'fr' ? 'Période' : 'When', value: tr(d.when, lang) },
+      ...(d.context ? [{ label: lang === 'fr' ? 'Cadre' : 'Context', value: tr(d.context, lang) }] : []),
+      ...(d.achievement ? [{ label: t('proj.achievement'), value: tr(d.achievement, lang) }] : []),
+      ...(d.status !== 'completed' ? [{ label: lang === 'fr' ? 'Statut' : 'Status', value: t(`proj.status.${d.status}`) }] : []),
+    ]}
+  />
+
+  <section class="intro surface-white">
+    <div class="container grid-12">
+      <p class="intro-summary serif">{tr(d.summary, lang)}</p>
+    </div>
+  </section>
+
+  {
+    workshop && d.specs.length > 0 && (
+      <section class="specs surface-navy" aria-label={t('proj.specs')}>
+        <div class="container">
+          <p class="eyebrow">{t('proj.specs')}</p>
+          <dl class="spec-grid">
+            {d.specs.map((s) => (
+              <div class="spec">
+                <dt class="spec-label">{tr(s.label, lang)}</dt>
+                <dd class="spec-value num-figure">{tr(s.value, lang)}</dd>
+                <dd class="spec-dim" aria-hidden="true" />
+                {s.context && tr(s.context, lang) && <dd class="spec-context">{tr(s.context, lang)}</dd>}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="surface-white body">
+    <div class="container">
+      <Block index={num()} title={t('proj.built')} id="built"><Prose text={tr(d.built, lang)} class="body-text" /></Block>
+      {d.why && <Block index={num()} title={t('proj.why')} id="why"><Prose text={tr(d.why, lang)} class="body-text" /></Block>}
+      {
+        d.approach.length > 0 && (
+          <Block index={num()} title={t('proj.approach')} id="approach">
+            <ul class="dash-list body-text">{d.approach.map((a) => <li>{tr(a, lang)}</li>)}</ul>
+          </Block>
+        )
+      }
+      {
+        (d.outcome || d.learned) && (
+          <Block index={num()} title={d.outcome ? t('proj.outcome') : t('proj.learned')} id="outcome">
+            {d.outcome && <Prose text={tr(d.outcome, lang)} class="outcome" />}
+            {d.learned && d.outcome && <p class="label learned-label">{t('proj.learned')}</p>}
+            {d.learned && <Prose text={tr(d.learned, lang)} class="body-text" />}
+            {d.note && <p class="note">{tr(d.note, lang)}</p>}
+          </Block>
+        )
+      }
+      {!d.outcome && !d.learned && d.note && <Block index={num()} title={lang === 'fr' ? 'À noter' : 'Note'}><p class="note">{tr(d.note, lang)}</p></Block>}
+    </div>
+  </div>
+
+  {
+    !workshop && d.metrics.length > 0 && (
+      <section class="section--tight surface-off" aria-label={t('proj.outcome')}>
+        <div class="container">
+          <MetricList lang={lang} metrics={d.metrics} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    workshop && d.timeline.length > 0 && (
+      <section class="timeline surface-navy" aria-labelledby="timeline-title">
+        <div class="container">
+          <h2 class="eyebrow" id="timeline-title">{t('proj.timeline')}</h2>
+          <ol role="list" class="tl" style={`--n:${d.timeline.length}`}>
+            {d.timeline.map((s, i) => (
+              <li class:list={['tl-step', i === d.timeline.length - 1 && d.status === 'paused' && 'tl-step--paused']}>
+                <span class="tl-num">{pad(i + 1)}</span>
+                <span class="tl-label serif">{tr(s.label, lang)}</span>
+                {s.detail && <span class="tl-detail">{tr(s.detail, lang)}</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="surface-white">
+    <div class="container">
+      {
+        d.videos.length > 0 && (
+          <Block index={num()} title={t('proj.videos')} id="videos" wide>
+            <div class="stack">
+              {d.videos.map((v) => <VideoEmbed lang={lang} {...v} artwork={d.artwork} />)}
+            </div>
+          </Block>
+        )
+      }
+      {
+        d.gallery.length > 0 && (
+          <Block index={num()} title={t('proj.gallery')} id="gallery" wide>
+            <Gallery lang={lang} items={d.gallery} />
+          </Block>
+        )
+      }
+      {
+        d.comparisons.length > 0 && (
+          <Block index={num()} title={t('proj.comparison')} id="comparison" wide>
+            <div class="stack">
+              {d.comparisons.map((c) => <BeforeAfter lang={lang} {...c} />)}
+            </div>
+          </Block>
+        )
+      }
+      {
+        d.diagrams.length > 0 && (
+          <Block index={num()} title={t('proj.diagrams')} id="diagrams" wide>
+            <Diagrams lang={lang} diagrams={d.diagrams} />
+          </Block>
+        )
+      }
+      {
+        (d.technologies.length > 0 || d.details.length > 0) && (
+          <Block index={num()} title={t('exp.technologies')} id="technologies">
+            <ul role="list" class="tech-list">{d.technologies.map((x) => <li>{x}</li>)}</ul>
+            {d.details.length > 0 && <div class="details-gap"><DetailsList lang={lang} items={d.details} /></div>}
+          </Block>
+        )
+      }
+      {
+        d.skills.length > 0 && (
+          <Block index={num()} title={t('exp.competencies')} id="competencies">
+            <CompetencyLinks lang={lang} refs={d.skills} />
+          </Block>
+        )
+      }
+      {
+        d.documents.length > 0 && (
+          <Block index={num()} title={t('evidence.title')} id="evidence">
+            <Evidence lang={lang} subject={title} documents={d.documents} />
+          </Block>
+        )
+      }
+      {
+        relatedExperiences.length > 0 && (
+          <Block index={num()} title={t('proj.relatedExp')} id="related-experience">
+            <RelatedList
+              lang={lang}
+              items={relatedExperiences.map((e) => ({
+                href: experienceHref(e.id),
+                title: e.data.organisation,
+                meta: `${tr(e.data.role, lang)} · ${formatRange(e.data.startDate, e.data.endDate, lang)}`,
+              }))}
+            />
+          </Block>
+        )
+      }
+      {
+        relatedProjects.length > 0 && (
+          <Block index={num()} title={t('proj.related')} id="related">
+            <RelatedList
+              lang={lang}
+              items={relatedProjects.map((p) => ({ href: projectHref(p.id), title: tr(p.data.title, lang), meta: tr(p.data.summary, lang) }))}
+            />
+          </Block>
+        )
+      }
+      <p class="back">
+        <a class="arrow-link" href={localizePath('/projects/', lang)}>
+          <span class="arrow" aria-hidden="true">←</span> {t('proj.all')}
+        </a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: clamp(56px, 7vw, 112px) clamp(16px, 2vw, 32px);
+  }
+  .intro-summary {
+    grid-column: 1 / -1;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
+  }
+  @media (min-width: 900px) {
+    .intro-summary {
+      grid-column: 4 / -1;
+    }
+  }
+  .body {
+    padding-bottom: 2rem;
+  }
+  :global(.body-text) {
+    font-size: 1.125rem;
+  }
+  :global(.outcome) {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+    line-height: 1.4;
+  }
+  .learned-label {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .note {
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--blue-muted);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .stack {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .details-gap {
+    margin-top: 1.75rem;
+  }
+  .back {
+    padding-block: 3rem var(--section);
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---- Workshop layout ---- */
+  .specs,
+  .timeline {
+    position: relative;
+    padding-block: clamp(56px, 7vw, 104px);
+    background-image:
+      linear-gradient(to right, rgb(158 191 224 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(158 191 224 / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2.5rem var(--gap);
+    margin-top: 2.5rem;
+  }
+  .spec {
+    display: flex;
+    flex-direction: column;
+  }
+  .spec-value {
+    order: -2;
+    font-size: clamp(3rem, 2.2rem + 3vw, 5.25rem);
+    color: var(--white);
+  }
+  .spec-dim {
+    order: -1;
+    position: relative;
+    height: 14px;
+    margin-block: 0.9rem 0.6rem;
+    border-left: 1px solid var(--blue-muted);
+    border-right: 1px solid var(--blue-muted);
+  }
+  .spec-dim::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed var(--blue-muted);
+  }
+  .spec-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-muted);
+  }
+  .spec-context {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .tl {
+    display: grid;
+    gap: 0;
+    margin-top: 2.5rem;
+    border-left: 1px solid var(--line-strong);
+  }
+  .tl-step {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0 0 2rem 1.75rem;
+  }
+  .tl-step::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.35rem;
+    width: 11px;
+    height: 11px;
+    background: var(--blue-muted);
+  }
+  .tl-step--paused::before {
+    background: transparent;
+    border: 1.5px dashed var(--blue-muted);
+  }
+  .tl-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--blue-muted);
+  }
+  .tl-label {
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .tl-detail {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    max-width: 34ch;
+  }
+  @media (min-width: 900px) {
+    .tl {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      border-left: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .tl-step {
+      padding: 1.75rem 1.5rem 0 0;
+    }
+    .tl-step::before {
+      left: 0;
+      top: -6px;
+    }
+    .tl-step--paused {
+      border-top: 1px dashed var(--blue-muted);
+      margin-top: -1px;
+    }
+  }
+</style>

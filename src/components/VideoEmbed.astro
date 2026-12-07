@@ -1,0 +1,144 @@
+---
+/**
+ * Videos. YouTube and Vimeo are only loaded after the visitor clicks (no third-party
+ * requests or cookies before that). Local files use the native player.
+ */
+import ResponsiveImage from './ResponsiveImage.astro';
+import Artwork from './Artwork.astro';
+import { tr, useTranslations, type Localized } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: Localized;
+  provider: 'youtube' | 'vimeo' | 'file' | 'link';
+  url: string;
+  poster?: string;
+  artwork: string;
+}
+const { lang, title, provider, url, poster, artwork } = Astro.props;
+const t = useTranslations(lang);
+const label = tr(title, lang);
+
+function embedUrl(): string | null {
+  try {
+    const u = new URL(url);
+    if (provider === 'youtube') {
+      const id = u.hostname.includes('youtu.be') ? u.pathname.slice(1) : u.searchParams.get('v') ?? u.pathname.split('/').pop();
+      return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
+    }
+    if (provider === 'vimeo') {
+      const id = u.pathname.split('/').filter(Boolean).pop();
+      return id ? `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1` : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+const embed = embedUrl();
+---
+
+<figure class="video">
+  {
+    provider === 'file' ? (
+      <video controls preload="none" playsinline src={url} aria-label={label} />
+    ) : embed ? (
+      <div class="facade" data-embed={embed} data-title={label}>
+        <div class="poster">{poster ? <ResponsiveImage src={poster} alt="" /> : <Artwork variant={artwork} tone="dark" />}</div>
+        <button type="button" class="play">
+          <span class="play-icon" aria-hidden="true" />
+          <span>{t('video.play')}<span class="sr-only">: {label}</span></span>
+        </button>
+      </div>
+    ) : (
+      <a class="arrow-link" href={url} rel="noopener" target="_blank">
+        {label} <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    )
+  }
+  {
+    provider !== 'link' && (
+      <figcaption>
+        <span>{label}</span>
+        {embed && <span class="consent">{t('video.consent')}</span>}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .video {
+    margin: 0;
+  }
+  video,
+  .facade,
+  .facade :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    border: 0;
+  }
+  .facade {
+    position: relative;
+  }
+  .poster,
+  .poster :global(img),
+  .poster :global(picture),
+  .poster :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .play:hover {
+    background: var(--blue-light);
+  }
+  .play-icon {
+    width: 0;
+    height: 0;
+    border-left: 12px solid currentColor;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .consent {
+    color: var(--ink-3);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-embed]').forEach((facade) => {
+    facade.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = facade.dataset.embed!;
+      iframe.title = facade.dataset.title ?? '';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      facade.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>

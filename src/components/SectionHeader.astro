@@ -1,0 +1,50 @@
+---
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+  as?: 'h1' | 'h2';
+}
+const { index, eyebrow, title, lead, id, as: Tag = 'h2' } = Astro.props;
+---
+
+<header class="section-header grid-12">
+  <p class="eyebrow sh-eyebrow">
+    {index && <span class="num">{index}</span>}
+    <span>{eyebrow}</span>
+  </p>
+  <div class="sh-main">
+    {title && <Tag class={Tag === 'h1' ? 'h1' : 'h2'} id={id}>{title}</Tag>}
+    {lead && <p class="lead sh-lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .section-header {
+    row-gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .sh-eyebrow {
+    grid-column: 1 / -1;
+  }
+  .sh-main {
+    grid-column: 1 / -1;
+  }
+  .sh-lead {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+  }
+  @media (min-width: 900px) {
+    .sh-eyebrow {
+      grid-column: 1 / span 3;
+      padding-top: 0.9rem;
+      align-self: start;
+    }
+    .sh-main {
+      grid-column: 4 / -1;
+    }
+  }
+</style>

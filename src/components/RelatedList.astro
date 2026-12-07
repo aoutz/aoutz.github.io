@@ -1,0 +1,63 @@
+---
+import { localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  items: { href: string; title: string; meta?: string }[];
+}
+const { lang, items } = Astro.props;
+---
+
+<ul role="list" class="related">
+  {
+    items.map((item) => (
+      <li>
+        <a href={localizePath(item.href, lang)}>
+          <span class="r-title">{item.title}</span>
+          {item.meta && <span class="r-meta">{item.meta}</span>}
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .related {
+    border-top: 1px solid var(--line-strong);
+  }
+  .related a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding var(--t) var(--ease);
+  }
+  .related a:hover {
+    padding-left: 0.6rem;
+  }
+  .r-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  .r-meta {
+    grid-column: 1;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+  .arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--accent);
+    transition: transform var(--t) var(--ease);
+  }
+  .related a:hover .arrow {
+    transform: translateX(4px);
+  }
+</style>

@@ -1,0 +1,652 @@
+---
+/**
+ * "How I work": five categories of competencies, collapsed until a visitor opens one.
+ * Evidence is computed from the `skills:` lists of experiences, projects and activities,
+ * so every competency points to where it was actually used.
+ */
+import SectionHeader from './SectionHeader.astro';
+import { domains } from '../data/skills';
+import {
+  activityHref,
+  experienceHref,
+  getActivities,
+  getCompetencies,
+  getExperiences,
+  getProjects,
+  projectHref,
+} from '../lib/content';
+import { localizePath, tr, useTranslations } from '../i18n/utils';
+import { pad } from '../lib/format';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  index?: string;
+}
+const { lang, index = '03' } = Astro.props;
+const t = useTranslations(lang);
+
+const [competencies, experiences, projects, activities] = await Promise.all([
+  getCompetencies(),
+  getExperiences(),
+  getProjects(),
+  getActivities(),
+]);
+
+type EvidenceItem = { key: string; kind: string; title: string; href: string };
+const kindLabel = {
+  experience: lang === 'fr' ? 'Expérience' : 'Experience',
+  project: lang === 'fr' ? 'Projet' : 'Project',
+  activity: lang === 'fr' ? 'Engagement' : 'Activity',
+};
+
+const evidence = new Map<string, EvidenceItem[]>();
+for (const c of competencies) evidence.set(c.id, []);
+const add = (skills: { id: string }[], item: EvidenceItem) => {
+  for (const s of skills) evidence.get(s.id)?.push(item);
+};
+for (const e of experiences)
+  add(e.data.skills, { key: `e:${e.id}`, kind: kindLabel.experience, title: e.data.organisation, href: experienceHref(e.id) });
+for (const p of projects)
+  add(p.data.skills, { key: `p:${p.id}`, kind: kindLabel.project, title: tr(p.data.title, lang), href: projectHref(p.id) });
+for (const a of activities)
+  add(a.data.skills, { key: `a:${a.id}`, kind: kindLabel.activity, title: tr(a.data.title, lang), href: activityHref(a.id) });
+
+// Connected competencies: those that share evidence, strongest overlap first.
+const connected = new Map<string, string[]>();
+for (const c of competencies) {
+  const mine = new Set(evidence.get(c.id)!.map((e) => e.key));
+  const scored = competencies
+    .filter((o) => o.id !== c.id)
+    .map((o) => ({ id: o.id, n: evidence.get(o.id)!.filter((e) => mine.has(e.key)).length }))
+    .filter((o) => o.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 5)
+    .map((o) => o.id);
+  connected.set(c.id, scored);
+}
+
+const byDomain = domains.map((d) => {
+  const items = competencies.filter((c) => c.data.domain === d.id);
+  // Evidence across the whole category, most-cited first.
+  const tally = new Map<string, EvidenceItem & { n: number }>();
+  for (const c of items)
+    for (const e of evidence.get(c.id)!) {
+      const prev = tally.get(e.key);
+      tally.set(e.key, { ...e, n: (prev?.n ?? 0) + 1 });
+    }
+  const used = [...tally.values()].sort((a, b) => b.n - a.n).slice(0, 6);
+  return { ...d, items, used };
+});
+const labelOf = (id: string) => tr(competencies.find((c) => c.id === id)!.data.label, lang);
+const stats = t('work.stats')
+  .replace('{c}', String(competencies.length))
+  .replace('{e}', String(experiences.length))
+  .replace('{p}', String(projects.length))
+  .replace('{a}', String(activities.length));
+---
+
+<section id="how-i-work" class="work surface-light section" aria-labelledby="work-title">
+  <span class="work-art" aria-hidden="true"></span>
+  <div class="container">
+    <SectionHeader index={index} eyebrow={t('work.eyebrow')} title={t('work.title')} lead={t('work.lead')} id="work-title">
+      <p class="legend">
+        <span><span class="key key--practice" aria-hidden="true"></span>{t('work.legendPractice')}</span>
+        <span><span class="key key--familiar" aria-hidden="true"></span>{t('work.legendFamiliar')}</span>
+      </p>
+    </SectionHeader>
+
+    <div class="map" data-map>
+      <p id="map-help" class="sr-only">{t('work.instructions')}</p>
+      <div class="domains" role="group" aria-label={t('work.categories')} aria-describedby="map-help">
+        {
+          byDomain.map((d, di) => (
+            <details class="domain" name="competency-domains" data-domain={d.id}>
+              <summary class="domain-toggle">
+                <span class="domain-num">{pad(di + 1)}</span>
+                <span class="domain-label">{d.label[lang]}</span>
+                <span class="domain-count">{t('work.count').replace('{n}', String(d.items.length))}</span>
+                <span class="domain-mark" aria-hidden="true"></span>
+              </summary>
+              <div class="domain-body">
+                <p class="domain-desc">{d.summary[lang]}</p>
+                <ul role="list" class="nodes">
+                  {d.items.map((c) => (
+                    <li>
+                      <button
+                        type="button"
+                        class:list={['node', `node--${c.data.mode}`]}
+                        data-id={c.id}
+                        data-connected={connected.get(c.id)!.join(' ')}
+                        aria-pressed="false"
+                        aria-controls={`comp-${c.id}`}
+                      >
+                        <span class="node-label">{tr(c.data.label, lang)}</span>
+                        <span class="node-count" aria-label={`${evidence.get(c.id)!.length} ${t('work.evidence').toLowerCase()}`}>
+                          {evidence.get(c.id)!.length || '–'}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="panel-wrap" data-panel-wrap aria-live="polite">
+        <article class="panel panel--intro" id="comp-intro" tabindex="-1">
+          <p class="label">{t('work.introLabel')}</p>
+          <h3 class="h3 panel-title">{t('work.introTitle')}</h3>
+          <p class="panel-desc">{t('work.introText')}</p>
+          <p class="panel-stats">{stats}</p>
+        </article>
+
+        {
+          byDomain.map((d) => (
+            <article class="panel panel--domain" id={`domain-${d.id}`} hidden tabindex="-1">
+              <p class="label">{t('work.domain')}</p>
+              <h3 class="h3 panel-title">{d.label[lang]}</h3>
+              <p class="panel-desc">{d.summary[lang]}</p>
+              {d.used.length > 0 && (
+                <>
+                  <p class="label panel-sub">{t('work.domainUsed')}</p>
+                  <ul role="list" class="ev-list">
+                    {d.used.map((e) => (
+                      <li>
+                        <a href={localizePath(e.href, lang)}>
+                          <span class="ev-kind">{e.kind}</span>
+                          <span class="ev-name">{e.title}</span>
+                          <span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p class="panel-hint">{t('work.pick')}</p>
+            </article>
+          ))
+        }
+
+        {
+          competencies.map((c) => {
+            const items = evidence.get(c.id)!;
+            const domain = domains.find((d) => d.id === c.data.domain)!;
+            return (
+              <article class="panel" id={`comp-${c.id}`} hidden tabindex="-1">
+                <p class="panel-domain label">
+                  {domain.label[lang]}
+                  <span class:list={['mode', `mode--${c.data.mode}`]}>
+                    {c.data.mode === 'practice' ? t('work.practice') : t('work.familiar')}
+                  </span>
+                </p>
+                <h3 class="h3 panel-title">{tr(c.data.label, lang)}</h3>
+                <p class="panel-desc">{tr(c.data.description, lang)}</p>
+
+                <p class="label panel-sub">{t('work.evidence')}</p>
+                {items.length ? (
+                  <ul role="list" class="ev-list">
+                    {items.map((e) => (
+                      <li>
+                        <a href={localizePath(e.href, lang)}>
+                          <span class="ev-kind">{e.kind}</span>
+                          <span class="ev-name">{e.title}</span>
+                          <span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="panel-empty">{t('work.noEvidence')}</p>
+                )}
+
+                {connected.get(c.id)!.length > 0 && (
+                  <>
+                    <p class="label panel-sub">{t('work.related')}</p>
+                    <p class="panel-connected">
+                      {connected.get(c.id)!.map((id) => (
+                        <button type="button" class="conn" data-select={id}>
+                          {labelOf(id)}
+                        </button>
+                      ))}
+                    </p>
+                  </>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    overflow: hidden;
+  }
+  .work-art {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgb(16 44 77 / 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(to bottom, rgb(16 44 77 / 0.06) 1px, transparent 1px) 0 0 / 40px 40px;
+    mask-image: linear-gradient(to bottom, black, transparent 70%);
+    pointer-events: none;
+  }
+  .container {
+    position: relative;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .key {
+    width: 18px;
+    height: 12px;
+    border: 1.5px solid var(--navy);
+    background: var(--white);
+  }
+  .key--familiar {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .map {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1100px) {
+    .map {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--gap);
+      align-items: start;
+    }
+    .panel-wrap {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+    }
+  }
+
+  .domains {
+    position: relative;
+    border-top: 1px solid var(--line-strong);
+  }
+  /* vertical spine connecting the five domains */
+  .domains::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .domain {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  /* square marker on the spine */
+  .domain::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 1.75rem;
+    width: 11px;
+    height: 11px;
+    background: var(--blue-light);
+    border: 1.5px solid var(--navy);
+    transition: background-color var(--t) var(--ease);
+  }
+  .domain[open]::before {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .domain-toggle {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto 28px;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 1.35rem 0 1.35rem 2.25rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .domain-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .domain-toggle:focus-visible {
+    outline-offset: 2px;
+  }
+  .domain-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+  }
+  .domain-label {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+    line-height: 1.15;
+  }
+  .domain-toggle:hover .domain-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .domain-count {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* plus / minus drawn with two lines */
+  .domain-mark {
+    position: relative;
+    align-self: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+  }
+  .domain-mark::before,
+  .domain-mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: var(--navy);
+    transform: translate(-50%, -50%);
+    transition: transform var(--t) var(--ease);
+  }
+  .domain-mark::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .domain[open] .domain-mark {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .domain[open] .domain-mark::before,
+  .domain[open] .domain-mark::after {
+    background: var(--white);
+  }
+  .domain[open] .domain-mark::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  .domain-body {
+    padding: 0 0 1.75rem calc(2.25rem + 2.25rem + 1rem);
+  }
+  .domain-desc {
+    max-width: 56ch;
+    margin-bottom: 1.1rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 759px) {
+    .domain-toggle {
+      grid-template-columns: minmax(0, 1fr) 28px;
+      gap: 0.3rem 1rem;
+    }
+    .domain-num {
+      grid-column: 1;
+    }
+    .domain-label {
+      grid-column: 1;
+    }
+    .domain-count {
+      grid-column: 1;
+    }
+    .domain-mark {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+    .domain-body {
+      padding-left: 2.25rem;
+    }
+  }
+  @media (min-width: 1100px) {
+    /* the side panel already shows the description */
+    .domain-desc {
+      display: none;
+    }
+  }
+  .nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+    background: var(--white);
+    border: 1.5px solid rgb(16 44 77 / 0.35);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    text-align: left;
+    transition:
+      background-color var(--t) var(--ease),
+      border-color var(--t) var(--ease),
+      color var(--t) var(--ease);
+  }
+  .node--familiar {
+    background: transparent;
+    border-style: dashed;
+  }
+  .node-count {
+    min-width: 1.6rem;
+    padding: 0.1rem 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--blue-light);
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .node:hover {
+    border-color: var(--navy);
+  }
+  .node.is-connected {
+    border-color: var(--blue);
+    box-shadow: inset 0 -3px 0 var(--blue);
+  }
+  .node[aria-pressed='true'] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    border-style: solid;
+  }
+  .node[aria-pressed='true'] .node-count {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .domains > .panel-wrap {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 1.5rem 2.25rem;
+  }
+  .domains > .panel-wrap:not(:has(.panel:not([hidden]):not(.panel--intro):not(.panel--domain))) {
+    display: none;
+  }
+  .panel {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+  }
+  .panel:focus {
+    outline: none;
+  }
+  .panel-domain {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .mode {
+    color: var(--blue);
+  }
+  .mode--familiar {
+    color: var(--ink-2);
+  }
+  .panel-title {
+    margin-top: 0.9rem;
+  }
+  .panel-desc {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+  }
+  .panel-sub {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .ev-list {
+    border-top: 1px solid var(--line-strong);
+  }
+  .ev-list a {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .ev-list a:hover .ev-name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ev-kind {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .ev-name {
+    font-weight: 500;
+  }
+  .ev-list .arrow {
+    color: var(--blue);
+  }
+  .panel-stats,
+  .panel-hint {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+  @media (max-width: 1099px) {
+    /* on small screens the category description sits inside the opened category */
+    .panel--intro,
+    .panel--domain {
+      display: none;
+    }
+  }
+  .panel-empty {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .panel-connected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+  }
+  .conn {
+    min-height: 32px;
+    font-size: 0.9375rem;
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-align: left;
+  }
+</style>
+
+<script>
+  function initMap(root: HTMLElement) {
+    const domainEls = [...root.querySelectorAll<HTMLDetailsElement>('details.domain')];
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('.node')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.panel')];
+    const wrap = root.querySelector<HTMLElement>('[data-panel-wrap]')!;
+    const mq = window.matchMedia('(max-width: 1099px)');
+    let selected: string | null = null;
+
+    function show(panelId: string) {
+      for (const p of panels) p.hidden = p.id !== panelId;
+    }
+
+    /** Bring panels, buttons and layout in line with the open category and the selection. */
+    function render() {
+      const open = domainEls.find((d) => d.open) ?? null;
+      const node = selected ? nodes.find((n) => n.dataset.id === selected) : undefined;
+      if (node && (!open || !open.contains(node))) selected = null;
+      const active = selected ? node! : undefined;
+      const connected = new Set((active?.dataset.connected ?? '').split(' ').filter(Boolean));
+      for (const n of nodes) {
+        n.setAttribute('aria-pressed', String(n === active));
+        n.classList.toggle('is-connected', connected.has(n.dataset.id!));
+      }
+      show(active ? `comp-${selected}` : open ? `domain-${open.dataset.domain}` : 'comp-intro');
+      // On narrow screens the explanation sits right below the open category.
+      if (mq.matches && open) open.after(wrap);
+      else if (wrap.parentElement !== root) root.append(wrap);
+    }
+
+    function openDomainOf(id: string) {
+      const node = nodes.find((n) => n.dataset.id === id);
+      const domain = node?.closest<HTMLDetailsElement>('details.domain');
+      if (!node || !domain) return null;
+      for (const d of domainEls) if (d !== domain) d.open = false;
+      domain.open = true;
+      return node;
+    }
+
+    function select(id: string | null, opts: { focus?: boolean; scroll?: boolean } = {}) {
+      selected = id;
+      const node = id ? openDomainOf(id) : null;
+      render();
+      if (node && opts.focus) node.focus({ preventScroll: true });
+      if (node && opts.scroll) node.closest('details')!.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    for (const d of domainEls) {
+      d.addEventListener('toggle', () => {
+        // Only one category open at a time (also for browsers without <details name>).
+        if (d.open) for (const other of domainEls) if (other !== d && other.open) other.open = false;
+        render();
+      });
+    }
+    for (const n of nodes) {
+      n.addEventListener('click', () => select(selected === n.dataset.id ? null : n.dataset.id!));
+    }
+    root.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-select]');
+      if (target) select(target.dataset.select!, { focus: true });
+    });
+    mq.addEventListener('change', render);
+
+    const fromUrl = new URLSearchParams(location.search).get('skill');
+    if (fromUrl && nodes.some((n) => n.dataset.id === fromUrl)) {
+      select(fromUrl, { scroll: true });
+    } else {
+      render();
+    }
+  }
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach(initMap);
+</script>

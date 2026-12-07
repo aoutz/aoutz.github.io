@@ -1,0 +1,120 @@
+# Experience 03 — Youloop SA
+order: 3
+featured: false
+
+organisation: Youloop SA
+organisationShort: Youloop
+organisationDetail:
+  en: Local-food marketplace and urban delivery startup
+  fr: Startup de place de marché alimentaire locale et de livraison urbaine
+role:
+  en: Full-Stack Developer — Marketplace & Operations
+  fr: Développeur full-stack — Place de marché et opérations
+employment:
+  en: Part-time, 20%
+  fr: Temps partiel, 20 %
+location:
+  en: Lausanne, Switzerland
+  fr: Lausanne, Suisse
+startDate: '2024-08'
+endDate: '2025-09'
+website:
+  url: https://youloop.ch/
+  label: youloop.ch
+
+logo: null
+cover: null
+artwork: marketplace
+
+opening:
+  en: Working in a small food-tech startup taught me that useful software starts with understanding how people actually work.
+  fr: Travailler dans une petite startup food-tech m’a appris qu’un logiciel utile commence par comprendre comment les gens travaillent vraiment.
+
+overview:
+  en: >-
+    At Youloop, a food-tech startup of about eight people, I developed operational software for a
+    local-food marketplace: supplier onboarding, orders, inventory, warehouse work and daily deliveries.
+  fr: >-
+    Chez Youloop, une startup food-tech d’environ huit personnes, j’ai développé les outils
+    opérationnels d’une place de marché alimentaire locale : intégration des fournisseurs,
+    commandes, stocks, travail en entrepôt et livraisons quotidiennes.
+
+challenge:
+  en: >-
+    The startup needed connected systems to coordinate suppliers, orders, inventory, warehouse
+    operations and daily deliveries, all for a marketplace that was live.
+  fr: >-
+    La startup avait besoin de systèmes reliés entre eux pour coordonner fournisseurs, commandes,
+    stocks, entrepôt et livraisons quotidiennes, sur une place de marché déjà en activité.
+
+responsibility:
+  en: >-
+    Translate operational requirements into practical software for the marketplace.
+  fr: >-
+    Traduire les besoins opérationnels en outils logiciels concrets pour la place de marché.
+
+actions:
+  - en: Developed full-stack operational workflows.
+    fr: J’ai développé des processus opérationnels full-stack.
+  - en: Implemented REST/JSON and ERP integrations.
+    fr: J’ai mis en place des intégrations REST/JSON et ERP.
+  - en: Supported supplier onboarding and purchasing.
+    fr: J’ai accompagné l’intégration des fournisseurs et les achats.
+  - en: Improved inventory, ordering and delivery processes.
+    fr: J’ai amélioré la gestion des stocks, des commandes et des livraisons.
+  - en: Developed logistics and courier-tracking features.
+    fr: J’ai développé des fonctions de logistique et de suivi des coursiers.
+  - en: Adapted supplier communications to email, SMS or WhatsApp, depending on how each supplier preferred to work.
+    fr: J’ai adapté les communications aux fournisseurs, par e-mail, SMS ou WhatsApp, selon la façon de travailler de chacun.
+
+outcome:
+  en: >-
+    The marketplace integrated more than 125 suppliers, and its operational tools supported daily
+    logistics and deliveries with three electric vehicles. These are company figures: I contributed
+    to the software and integrations behind them.
+  fr: >-
+    La place de marché a intégré plus de 125 fournisseurs, et ses outils opérationnels ont soutenu
+    la logistique et les livraisons quotidiennes avec trois véhicules électriques. Ce sont des
+    chiffres de l’entreprise : j’ai contribué aux logiciels et aux intégrations qui les rendaient
+    possibles.
+
+metrics:
+  - value: '125+'
+    label: { en: suppliers integrated, fr: fournisseurs intégrés }
+    context: { en: "On the marketplace, a company-level figure.", fr: "Sur la place de marché, un chiffre de l’entreprise." }
+  - value: '3'
+    label: { en: electric delivery vehicles, fr: véhicules de livraison électriques }
+    context: { en: Supported by the operational tools for daily deliveries., fr: Soutenus par les outils opérationnels pour les livraisons quotidiennes. }
+
+diagrams:
+  - kind: flow
+    title: { en: "The marketplace, from supplier to customer", fr: "La place de marché, du fournisseur au client" }
+    caption:
+      en: Generic view of the operations the software supported.
+      fr: Vue générique des opérations soutenues par le logiciel.
+    steps:
+      - label: { en: Suppliers, fr: Fournisseurs }
+        detail: { en: "Onboarding, catalogue, purchasing", fr: "Intégration, catalogue, achats" }
+      - label: { en: Orders and inventory, fr: Commandes et stocks }
+        detail: { en: REST/JSON and ERP integrations, fr: Intégrations REST/JSON et ERP }
+      - label: { en: Warehouse, fr: Entrepôt }
+        detail: { en: Order preparation, fr: Préparation des commandes }
+      - label: { en: Delivery, fr: Livraison }
+        detail: { en: "Three electric vehicles, courier tracking", fr: "Trois véhicules électriques, suivi des coursiers" }
+
+technologies: [Full-stack web development, REST/JSON APIs, ERP integration, Email, SMS and WhatsApp notifications]
+skills:
+  - apis
+  - erp-integration
+  - digital-workflows
+  - software-architecture
+  - workflow-automation
+  - user-needs
+  - stakeholder-communication
+relatedProjects:
+  - android-service-marketplace
+
+gallery: []
+documents: []
+references:
+  availableOnRequest: false

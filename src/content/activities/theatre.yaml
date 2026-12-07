@@ -1,0 +1,19 @@
+# Activity — Theatre
+order: 1
+title: { en: Theatre, fr: Théâtre }
+organisation: Institut français de Meknès
+place: { en: "Meknès, Morocco", fr: "Meknès, Maroc" }
+period: { en: Twelve years, fr: Douze ans }
+body:
+  en: >-
+    I spent twelve years doing theatre at the French Institute in Meknès.
+
+    Theatre helped me develop confidence, listening, improvisation and public speaking, and the
+    ability to understand people from different backgrounds.
+  fr: >-
+    J’ai fait douze ans de théâtre à l’Institut français de Meknès.
+
+    Le théâtre m’a appris la confiance en moi, l’écoute, l’improvisation et la prise de parole, ainsi
+    que la capacité à comprendre des personnes venues d’horizons différents.
+skills: [public-speaking, stakeholder-communication, creative-thinking, agility]
+gallery: []

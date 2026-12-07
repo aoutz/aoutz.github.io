@@ -1,0 +1,60 @@
+# Project 02 — NLP Sentiment Classification
+order: 2
+title: { en: NLP Sentiment Classification, fr: Classification de sentiments en NLP }
+category: ai-data
+when: '2025'
+year: 2025
+context: { en: "Academic project, EPFL", fr: "Projet académique, EPFL" }
+artwork: language
+
+summary:
+  en: An ensemble of two BERTweet-Large transformers that classifies the sentiment of tweets, reaching 92.3% accuracy on AIcrowd.
+  fr: Un ensemble de deux transformers BERTweet-Large qui classe le sentiment de tweets, avec 92,3 % de précision sur AIcrowd.
+achievement:
+  en: 92.3% AIcrowd accuracy
+  fr: 92,3 % de précision sur AIcrowd
+
+built:
+  en: >-
+    A sentiment classifier for a dataset of about 2.5 million tweets, built as an ensemble of two
+    BERTweet-Large transformer models.
+  fr: >-
+    Un classifieur de sentiments pour un jeu d’environ 2,5 millions de tweets, construit comme un
+    ensemble de deux modèles transformers BERTweet-Large.
+
+why:
+  en: >-
+    Tweets are short, informal and noisy, which makes them a demanding test for text classification.
+  fr: >-
+    Les tweets sont courts, informels et bruités, ce qui en fait un test exigeant pour la
+    classification de textes.
+
+approach:
+  - en: Combined two BERTweet-Large models into an ensemble.
+    fr: J’ai combiné deux modèles BERTweet-Large en un ensemble.
+  - en: Explored the Apertus-8B language model with LoRA fine-tuning as an alternative.
+    fr: J’ai exploré le modèle de langage Apertus-8B avec un fine-tuning LoRA comme alternative.
+  - en: Tested logistic stacking and threshold calibration to combine predictions.
+    fr: J’ai testé l’empilement logistique et la calibration des seuils pour combiner les prédictions.
+
+outcome:
+  en: The ensemble reached 92.3% accuracy on the AIcrowd evaluation.
+  fr: L’ensemble a atteint 92,3 % de précision sur l’évaluation AIcrowd.
+
+metrics:
+  - value: { en: 92.3%, fr: "92,3 %" }
+    label: { en: AIcrowd accuracy, fr: de précision sur AIcrowd }
+  - value: { en: ~2.5M, fr: "~2,5 M" }
+    label: { en: tweets, fr: tweets }
+  - value: '2'
+    label: { en: BERTweet-Large models in the ensemble, fr: modèles BERTweet-Large dans l’ensemble }
+
+technologies: [Python, Transformers, BERTweet-Large, Apertus-8B, LoRA, Logistic stacking, Threshold calibration]
+skills: [machine-learning, model-evaluation, python]
+relatedProjects: [cardiovascular-classification, embodied-ai-navigation]
+
+# Media you can add later: leaderboard link, report, charts, model comparison figures.
+cover: null
+gallery: []
+diagrams: []
+documents: []

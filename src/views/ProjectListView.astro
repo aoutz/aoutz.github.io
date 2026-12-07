@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectExplorer from '../components/ProjectExplorer.astro';
+import { useTranslations } from '../i18n/utils';
+import { breadcrumbSchema } from '../lib/seo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path="/projects/"
+  title={t('meta.projects')}
+  description={t('meta.projectsDescription')}
+  jsonLd={breadcrumbSchema(lang, [{ name: t('nav.home'), path: '/' }, { name: t('nav.projects'), path: '/projects/' }])}
+>
+  <PageHeader eyebrow={t('proj.eyebrow')} title={t('proj.title')} lead={t('proj.lead')} art="network" />
+  <section class="surface-off list">
+    <div class="container">
+      <ProjectExplorer lang={lang} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list {
+    padding-bottom: var(--section);
+  }
+</style>
