@@ -8,8 +8,10 @@ interface Props {
   lang: Lang;
   heading?: 'h1' | 'h2';
   index?: string;
+  /** Hide the small "Contact" label above the title. */
+  eyebrow?: boolean;
 }
-const { lang, heading = 'h2', index } = Astro.props;
+const { lang, heading = 'h2', index, eyebrow = true } = Astro.props;
 const t = useTranslations(lang);
 const cvs = availableCvs(lang);
 const Tag = heading;
@@ -19,7 +21,7 @@ const Tag = heading;
   <span class="contact-art" aria-hidden="true"></span>
   <div class="container grid-12 contact-grid">
     <div class="c-head">
-      <p class="eyebrow">{index && <span class="num">{index}</span>}<span>{t('contact.eyebrow')}</span></p>
+      {eyebrow && <p class="eyebrow">{index && <span class="num">{index}</span>}<span>{t('contact.eyebrow')}</span></p>}
       <Tag id="contact-title" class="h1 c-title">{t('contact.title')}</Tag>
       <p class="lead c-lead">{t('contact.lead')}</p>
       <a class="c-email serif" href={`mailto:${profile.email}`}>{profile.email}</a>
