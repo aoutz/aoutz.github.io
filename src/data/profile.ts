@@ -26,8 +26,8 @@ export const profile = {
    */
   availability: {
     enabled: true,
-    en: 'Seeking a six-month Master’s internship from February–March 2027.',
-    fr: 'À la recherche d’un stage de master de six mois dès février–mars 2027.',
+    en: 'Available from February 2027.',
+    fr: 'Disponible à partir de février 2027.',
   },
 
   /**
