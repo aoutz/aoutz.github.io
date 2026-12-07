@@ -28,7 +28,7 @@ website:
   label: { en: lausanne.ch — Urban Cleanliness, fr: lausanne.ch — Propreté urbaine }
 
 # Optional media — see CONTENT_GUIDE.md
-logo: null            # e.g. companies/lausanne.svg (official logo only)
+logo: null            # found automatically: src/assets/images/companies/city-of-lausanne.png
 cover: null
 artwork: routes
 

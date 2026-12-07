@@ -1,0 +1,149 @@
+---
+/**
+ * Interactive 3D city in the hero (code in src/lib/city3d.ts).
+ * A still image is shown first (and stays for visitors without WebGL or JavaScript);
+ * the 3D scene loads after the page has finished displaying.
+ */
+import { Image } from 'astro:assets';
+import poster from '../assets/hero/city.png';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const hint = fr ? 'Cliquez pour envoyer des données' : 'Click to send data';
+const caption = fr
+  ? 'Faites tourner la ville · cliquez sur un véhicule'
+  : 'Drag to rotate the city · click a vehicle';
+const captionTouch = fr ? 'Touchez un véhicule pour envoyer des données' : 'Tap a vehicle to send data';
+const note = fr
+  ? 'Des véhicules envoient leurs données à une antenne, comme la flotte sur laquelle j’ai travaillé à Lausanne.'
+  : 'Vehicles send their data to an antenna, like the fleet I worked on in Lausanne.';
+---
+
+<figure class="city" data-city data-hint={hint}>
+  <div class="city-stage" role="img" aria-label={note}>
+    <Image src={poster} alt="" class="city-poster" widths={[540, 1080]} sizes="(min-width: 1000px) 540px, 90vw" loading="eager" />
+  </div>
+  <figcaption class="city-caption">
+    <span class="city-hint" data-touch={captionTouch}>{caption}</span>
+    <span class="city-note">{note}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .city {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  @media (min-width: 1000px) {
+    .city {
+      max-width: 540px;
+    }
+  }
+  .city-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  @media (min-width: 1000px) {
+    .city-stage {
+      aspect-ratio: 1;
+    }
+  }
+  .city-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 600ms var(--ease);
+  }
+  .city-stage :global(.city-canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 600ms var(--ease);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .city-stage :global(.city-canvas:active) {
+    cursor: grabbing;
+  }
+  .city.is-live .city-stage :global(.city-canvas) {
+    opacity: 1;
+  }
+  .city.is-live .city-poster {
+    opacity: 0;
+  }
+  .city-stage :global(.city-tip) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0.3rem 0.55rem;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .city-caption {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+  .city-hint {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+  }
+  .city:not(.is-live) .city-hint {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  function webglAvailable() {
+    try {
+      const c = document.createElement('canvas');
+      return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-city]').forEach((figure) => {
+    if (!webglAvailable()) return;
+    const stage = figure.querySelector<HTMLElement>('.city-stage')!;
+    const load = async () => {
+      const { mountCity } = await import('../lib/city3d');
+      const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      const hint = figure.querySelector<HTMLElement>('.city-hint');
+      if (coarsePointer && hint?.dataset.touch) hint.textContent = hint.dataset.touch;
+      mountCity(stage, {
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        coarsePointer,
+        hint: figure.dataset.hint ?? '',
+      });
+      requestAnimationFrame(() => figure.classList.add('is-live'));
+    };
+    // Wait until the page has displayed, so the 3D never slows down the first paint.
+    const idle = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 2500 });
+      else setTimeout(cb, 800);
+    };
+    if (document.readyState === 'complete') idle(load);
+    else window.addEventListener('load', () => idle(load), { once: true });
+  });
+</script>

@@ -5,16 +5,17 @@ import ResponsiveImage from './ResponsiveImage.astro';
 interface Props {
   name: string;
   logo?: string | null;
+  tone?: 'light' | 'dark';
   size?: 'small' | 'large';
 }
-const { name, logo, size = 'small' } = Astro.props;
+const { name, logo, tone = 'light', size = 'small' } = Astro.props;
 ---
 
 <span class:list={['org', `org--${size}`]}>
   {
     logo ? (
-      <span class="org-logo">
-        <ResponsiveImage src={logo} alt={`${name} logo`} widths={[160, 320]} sizes="160px" />
+      <span class:list={['org-logo', `org-logo--${tone}`]}>
+        <ResponsiveImage src={logo} alt={`${name} logo`} widths={[200, 400]} sizes="200px" />
       </span>
     ) : (
       <span class="org-type" aria-hidden="true">
@@ -38,20 +39,29 @@ const { name, logo, size = 'small' } = Astro.props;
   .org--large {
     font-size: 0.9375rem;
   }
+  /* Logos keep their own proportions: fixed height, width follows the logo. */
   .org-logo {
-    display: block;
-    width: 40px;
-    height: 40px;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    max-width: 150px;
+    padding: 6px 8px;
     background: var(--white);
-    padding: 4px;
+  }
+  .org-logo--dark {
+    background: var(--navy);
   }
   .org--large .org-logo {
-    width: 56px;
-    height: 56px;
+    height: 64px;
+    max-width: 210px;
+    padding: 8px 10px;
   }
+  .org-logo :global(picture),
   .org-logo :global(img) {
-    width: 100%;
+    display: block;
     height: 100%;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
   }
   .org-type {

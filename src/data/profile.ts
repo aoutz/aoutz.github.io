@@ -20,13 +20,6 @@ export const profile = {
     fr: 'Étudiant en Master d’informatique à l’EPFL, avec plus de 2 ans d’expérience professionnelle, de la startup aux grandes structures. Créatif, agile, flexible et résilient, j’associe cybersécurité, réseaux et maîtrise des usages de l’IA (AI literacy) pour automatiser les processus et valoriser les données. Je recherche des projets où la technologie transforme concrètement les usages et produit des résultats visibles.',
   },
 
-  /** The three roles shown in the homepage composition, each with where it was held. */
-  perspectives: [
-    { en: 'Developer', fr: 'Développeur', whereEn: 'Youloop', whereFr: 'Youloop' },
-    { en: 'IT project manager', fr: 'Gestionnaire de projet informatique', whereEn: 'City of Lausanne', whereFr: 'Ville de Lausanne' },
-    { en: 'Co-founder', fr: 'Cofondateur', whereEn: 'sstnettoyage', whereFr: 'sstnettoyage' },
-  ],
-
   /**
    * Availability banner on the homepage and contact page.
    * Set `enabled: false` to hide it everywhere.

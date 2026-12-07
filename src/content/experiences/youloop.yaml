@@ -23,6 +23,7 @@ website:
   label: youloop.ch
 
 logo: null
+logoTone: dark        # the Youloop logo is fluorescent yellow, made for dark backgrounds
 cover: null
 artwork: marketplace
 

@@ -185,6 +185,8 @@ const experiences = defineCollection({
     website: website.optional(),
 
     logo: imagePath.nullable().default(null),
+    /** Background behind the logo: 'dark' for logos made for dark backgrounds (e.g. a light-coloured logo). */
+    logoTone: z.enum(['light', 'dark']).default('light'),
     cover: media.nullable().default(null),
     artwork: artwork.default('routes'),
 
