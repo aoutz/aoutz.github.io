@@ -8,8 +8,8 @@ export const profile = {
   site: 'https://aoutz.github.io',
 
   headline: {
-    en: 'Cybersecurity, networks and applied AI.',
-    fr: 'Cybersécurité, réseaux et IA appliquée.',
+    en: 'Networks and applied AI.',
+    fr: 'Réseaux et IA appliquée.',
   },
   positioning: {
     en: 'Computer Science at EPFL · Engineering · AI · Business Transformation',
