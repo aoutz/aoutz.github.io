@@ -70,7 +70,10 @@ skills: [machine-learning, model-evaluation, python]
 relatedProjects: [nlp-sentiment-classification, cardiovascular-classification]
 
 # Media you can add later: simulation videos, report, training curves, visualisations.
-cover: null
+cover:
+  src: projects/embodied-ai-navigation/cover.jpg
+  alt: { en: "What the agent sees with full vision (left) and foveated vision (right), and its path on the map (blue) next to the shortest path (green)", fr: "Ce que voit l’agent avec une vision complète (à gauche) et fovéale (à droite), et son trajet sur la carte (bleu) à côté du plus court chemin (vert)" }
+  position: 50% 50%
 background: null
 gallery: []
 videos: []

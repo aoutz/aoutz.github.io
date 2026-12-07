@@ -67,7 +67,10 @@ relatedProjects: []
 
 # Media you can add later: construction photographs, plans, before/after comparisons.
 # Photos go in src/assets/images/projects/electric-vehicle-prototype/
-cover: null
+cover:
+  src: projects/electric-vehicle-prototype/cover.jpg
+  alt: { en: The tubular chassis in the workshop, fr: Le châssis tubulaire dans l’atelier }
+  position: 50% 50%
 background: null
 gallery: []
 comparisons: []
