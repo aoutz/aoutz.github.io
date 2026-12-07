@@ -157,7 +157,8 @@ const counts = Object.fromEntries(
     padding-top: 1rem;
   }
   .group-letter {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 2.5rem;
     line-height: 1;
     color: var(--blue);
@@ -208,7 +209,8 @@ const counts = Object.fromEntries(
     text-transform: uppercase;
   }
   .prow-title {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
     line-height: 1.08;
     letter-spacing: -0.012em;
@@ -221,8 +223,7 @@ const counts = Object.fromEntries(
   .prow-achievement {
     justify-self: start;
     margin-top: 0.25rem;
-    padding-left: 0.75rem;
-    border-left: 3px solid var(--blue);
+    color: var(--accent);
     font-weight: 500;
     font-size: 0.9375rem;
   }

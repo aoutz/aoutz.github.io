@@ -8,40 +8,40 @@ export const domains = [
     id: 'engineering',
     label: { en: 'Engineering foundations', fr: 'Fondamentaux de l’ingénierie' },
     summary: {
-      en: 'How software is built to work: architecture, algorithms, operating systems, networks and concurrency.',
-      fr: 'Comment un logiciel est construit pour fonctionner : architecture, algorithmique, systèmes d’exploitation, réseaux et concurrence.',
+      en: 'Architecture, algorithms, operating systems, networks and concurrency.',
+      fr: 'Architecture, algorithmique, systèmes d’exploitation, réseaux et concurrence.',
     },
   },
   {
     id: 'security',
     label: { en: 'Cybersecurity & reliability', fr: 'Cybersécurité et fiabilité' },
     summary: {
-      en: 'Keeping systems and data trustworthy: secure design, authentication, diagnostics and testing.',
-      fr: 'Garder les systèmes et les données fiables : conception sécurisée, authentification, diagnostic et tests.',
+      en: 'Secure design, authentication, network diagnostics, data protection and testing.',
+      fr: 'Conception sécurisée, authentification, diagnostic réseau, protection des données et tests.',
     },
   },
   {
     id: 'ai',
     label: { en: 'Applied AI & automation', fr: 'IA appliquée et automatisation' },
     summary: {
-      en: 'From trained models to LLM agents and automated workflows, and how to evaluate what they really do.',
-      fr: 'Des modèles entraînés aux agents LLM et aux processus automatisés, et la manière d’évaluer ce qu’ils font vraiment.',
+      en: 'Machine learning models, LLM agents, automated workflows and how to evaluate them.',
+      fr: 'Modèles d’apprentissage automatique, agents LLM, processus automatisés et leur évaluation.',
     },
   },
   {
     id: 'data',
     label: { en: 'Data & digital systems', fr: 'Données et systèmes numériques' },
     summary: {
-      en: 'Turning operational data into working tools: Python, SQL, APIs, ERP and CRM integration, analytics.',
-      fr: 'Transformer des données opérationnelles en outils concrets : Python, SQL, API, intégration ERP et CRM, analyse.',
+      en: 'Python, SQL, APIs, ERP and CRM integration, data visualisation and analytics.',
+      fr: 'Python, SQL, API, intégration ERP et CRM, visualisation et analyse de données.',
     },
   },
   {
     id: 'human',
     label: { en: 'Human & business', fr: 'Humain et entreprise' },
     summary: {
-      en: 'Working with people: understanding needs, communicating, running projects and building a company.',
-      fr: 'Travailler avec les autres : comprendre les besoins, communiquer, mener des projets et construire une entreprise.',
+      en: 'User needs, stakeholder communication, project management and entrepreneurship.',
+      fr: 'Besoins des utilisateurs, communication, gestion de projet et entrepreneuriat.',
     },
   },
 ] as const;

@@ -22,11 +22,11 @@ built:
 
 why:
   en: >-
-    Before any technology is chosen, a project like this needs a scope, roles, costs and risks that
-    everyone involved agrees on.
+    Before choosing a technology, everyone involved had to agree on the scope, roles, costs and
+    risks.
   fr: >-
-    Avant de choisir une technologie, un tel projet a besoin d’un périmètre, de rôles, de coûts et
-    de risques sur lesquels toutes les parties s’accordent.
+    Avant de choisir une technologie, toutes les parties devaient s’accorder sur le périmètre, les
+    rôles, les coûts et les risques.
 
 approach:
   - en: Broke the scope down into a work breakdown structure (WBS).

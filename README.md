@@ -74,7 +74,7 @@ scripts/                     link checker, media privacy check, metadata strippe
 
 ### Fonts
 
-[Newsreader](https://github.com/productiontype/Newsreader) and [IBM Plex Sans](https://github.com/IBM/plex), both under the SIL Open Font License, bundled through Fontsource.
+[Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License, bundled through Fontsource.
 
 ## Deployment
 

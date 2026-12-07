@@ -17,11 +17,11 @@ built:
 
 why:
   en: >-
-    In C, nothing protects a program from a memory fault or a malformed request. A service like
-    this has to be correct before it can be fast.
+    In C, a memory error or a malformed request can crash the service, so the code had to handle
+    these cases correctly before being optimised for speed.
   fr: >-
-    En C, rien ne protège un programme d’une erreur mémoire ou d’une requête mal formée. Un tel
-    service doit être correct avant de pouvoir être rapide.
+    En C, une erreur mémoire ou une requête mal formée peut faire planter le service : le code devait
+    donc traiter ces cas correctement avant d’être optimisé pour la vitesse.
 
 approach:
   - en: Built request parsing and keyed storage, compiled with gcc and Makefiles.

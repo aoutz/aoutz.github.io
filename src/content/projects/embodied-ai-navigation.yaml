@@ -3,8 +3,8 @@ order: 1
 featured: true
 featuredOrder: 4
 headline:
-  en: Understanding how agents navigate.
-  fr: Comprendre comment des agents apprennent à se déplacer.
+  en: Training and analysing navigation agents.
+  fr: Entraîner et analyser des agents de navigation.
 
 title: { en: Embodied AI Navigation, fr: Navigation en IA incarnée }
 category: ai-data
@@ -30,12 +30,12 @@ built:
 
 why:
   en: >-
-    A success rate tells you whether an agent reaches its goal, not how. Comparing agents with
-    different visual inputs, and probing their memory, helps explain what they rely on.
+    The goal was to see not only whether the agents reached their target, but how. I compared agents
+    with different visual inputs and analysed their memory to see what information they used.
   fr: >-
-    Un taux de réussite dit si un agent atteint son but, pas comment il y parvient. Comparer des
-    agents dotés d’entrées visuelles différentes et sonder leur mémoire aide à comprendre sur quoi
-    ils s’appuient.
+    L’objectif était de voir non seulement si les agents atteignaient leur cible, mais comment. J’ai
+    comparé des agents dotés d’entrées visuelles différentes et analysé leur mémoire pour voir quelles
+    informations ils utilisaient.
 
 approach:
   - en: Trained and compared agents under five visual conditions.

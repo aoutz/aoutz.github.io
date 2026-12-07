@@ -15,7 +15,7 @@ const cv = primaryCv(lang);
 const photo = portrait(profile.photo);
 const [dev, pm, ent] = profile.perspectives;
 const name = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.fr : p.en);
-const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.verbFr : p.verbEn);
+const where = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.whereFr : p.whereEn);
 ---
 
 <section class="hero surface-off" aria-labelledby="hero-title">
@@ -29,7 +29,6 @@ const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.ve
       {
         profile.availability.enabled && (
           <p class="availability">
-            <span class="availability-mark" aria-hidden="true" />
             <span>
               <span class="label">{t('hero.available')}</span>
               <span class="availability-text">{lang === 'fr' ? profile.availability.fr : profile.availability.en}</span>
@@ -64,15 +63,15 @@ const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.ve
           {photo && (
             <ResponsiveImage src={photo.src} alt={lang === 'fr' ? photo.alt.fr : photo.alt.en} eager sizes="(min-width: 900px) 30vw, 60vw" class="hc-photo" />
           )}
-          <span class="hc-label"><span class="hc-num">01</span>{name(dev)}<em>{verb(dev)}</em></span>
+          <span class="hc-label"><span class="hc-num">01</span>{name(dev)}<em>{where(dev)}</em></span>
         </div>
         <div class="hc-rect hc-pm">
-          <span class="hc-label"><span class="hc-num">02</span>{name(pm)}<em>{verb(pm)}</em></span>
+          <span class="hc-label"><span class="hc-num">02</span>{name(pm)}<em>{where(pm)}</em></span>
         </div>
         <div class="hc-rect hc-ent">
-          <span class="hc-label"><span class="hc-num">03</span>{name(ent)}<em>{verb(ent)}</em></span>
+          <span class="hc-label"><span class="hc-num">03</span>{name(ent)}<em>{where(ent)}</em></span>
         </div>
-        <span class="hc-core"><span>{lang === 'fr' ? 'Impact visible' : 'Visible impact'}</span></span>
+        <span class="hc-core"><span>EPFL</span></span>
         <svg class="hc-lines" viewBox="0 0 100 125" preserveAspectRatio="none">
           <line x1="0" y1="100" x2="100" y2="0" vector-effect="non-scaling-stroke"></line>
           <line x1="49" y1="0" x2="49" y2="125" vector-effect="non-scaling-stroke" class="dash"></line>
@@ -116,7 +115,6 @@ const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.ve
   }
   .hero-headline {
     margin-top: 1.25rem;
-    font-style: italic;
     font-weight: 380;
     font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.9rem);
     line-height: 1.1;
@@ -135,17 +133,7 @@ const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.ve
     gap: 1rem;
     align-items: flex-start;
     margin-top: 2rem;
-    padding: 0.9rem 1.1rem;
     max-width: 54ch;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--blue);
-  }
-  .availability-mark {
-    flex: 0 0 10px;
-    height: 10px;
-    margin-top: 0.45rem;
-    background: var(--blue);
   }
   .availability .label {
     display: block;
@@ -243,12 +231,12 @@ const verb = (p: (typeof profile.perspectives)[number]) => (lang === 'fr' ? p.ve
     text-transform: uppercase;
   }
   .hc-label em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.35rem;
-    letter-spacing: 0;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
     text-transform: none;
-    font-weight: 400;
+    font-weight: 500;
   }
   .hc-num {
     font-size: 0.6875rem;

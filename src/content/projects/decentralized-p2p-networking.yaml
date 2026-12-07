@@ -21,10 +21,10 @@ built:
 why:
   en: >-
     Without a central server, every node must cope with messages that arrive late, twice or not at
-    all. Getting that right depends on careful concurrency and thorough testing.
+    all. This required careful handling of concurrency and extensive testing.
   fr: >-
     Sans serveur central, chaque nœud doit gérer des messages qui arrivent en retard, en double ou
-    pas du tout. Pour y parvenir, il faut une concurrence maîtrisée et des tests rigoureux.
+    pas du tout. Cela demandait une gestion rigoureuse de la concurrence et de nombreux tests.
 
 approach:
   - en: Implemented peer routing and rumour propagation.

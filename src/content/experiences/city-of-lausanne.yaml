@@ -4,8 +4,8 @@ order: 1
 featured: true
 featuredOrder: 1
 headline:
-  en: Restoring reliable municipal fleet data.
-  fr: Rendre fiables les données d’une flotte municipale.
+  en: Fixing the data of a 42-vehicle municipal fleet.
+  fr: Fiabiliser les données d’une flotte municipale de 42 véhicules.
 
 organisation: City of Lausanne
 organisationShort: Lausanne
@@ -14,7 +14,7 @@ organisationDetail:
   fr: Service de la propreté urbaine, Direction des finances et de la mobilité
 role:
   en: IT Project Manager — Data & Information Systems
-  fr: Chef de projet informatique — Données et systèmes d’information
+  fr: Gestionnaire de projet informatique — Données et systèmes d’information
 employment:
   en: Part-time, 40%
   fr: Temps partiel, 40 %
@@ -33,8 +33,8 @@ cover: null
 artwork: routes
 
 opening:
-  en: The most unexpected place my Computer Science education has taken me is inside a rubbish truck.
-  fr: L’endroit le plus inattendu où mes études d’informatique m’ont mené, c’est l’intérieur d’un camion poubelle.
+  en: Part-time IT project manager at the City of Lausanne, working on the data of its waste-collection trucks.
+  fr: Gestionnaire de projet informatique à temps partiel à la Ville de Lausanne, sur les données de ses camions de collecte.
 
 overview:
   en: >-

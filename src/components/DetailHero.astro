@@ -144,12 +144,13 @@ const { crumbs, title, subtitle, meta, image, artwork, variant = 'standard' } = 
   }
   .dh-title {
     margin-top: 1.25rem;
+    font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4.5rem);
+    max-width: 22ch;
   }
   .dh-subtitle {
     margin-top: 1rem;
     font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
     line-height: 1.2;
-    font-style: italic;
     color: var(--blue-muted);
     max-width: 36ch;
   }

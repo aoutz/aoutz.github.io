@@ -29,7 +29,7 @@ export const timeline: { when: { en: string; fr: string }; text: { en: string; f
   },
   {
     when: { en: '2025', fr: '2025' },
-    text: { en: 'MSc in Computer Science at EPFL. IT project manager at the City of Lausanne.', fr: 'Master en informatique à l’EPFL. Chef de projet informatique à la Ville de Lausanne.' },
+    text: { en: 'MSc in Computer Science at EPFL. IT project manager at the City of Lausanne.', fr: 'Master en informatique à l’EPFL. Gestionnaire de projet informatique à la Ville de Lausanne.' },
     href: '/experience/city-of-lausanne/',
   },
   {

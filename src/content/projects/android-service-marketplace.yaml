@@ -32,11 +32,11 @@ built:
 
 why:
   en: >-
-    A marketplace only works if both sides find it worth using, so each journey had to be designed
-    for the people on that side.
+    Customers and service providers do not need the same things, so the app has a separate journey
+    for each of them.
   fr: >-
-    Une place de marché ne fonctionne que si les deux côtés y trouvent leur intérêt : chaque parcours
-    devait donc être pensé pour ses propres utilisateurs.
+    Les clients et les prestataires n’ont pas les mêmes besoins : l’application propose donc un
+    parcours distinct pour chacun.
 
 approach:
   - en: Built the customer and provider journeys in Kotlin with Jetpack Compose.

@@ -8,23 +8,23 @@ export const profile = {
   site: 'https://aoutz.github.io',
 
   headline: {
-    en: 'Technology with a visible impact.',
-    fr: 'Une technologie à l’impact visible.',
+    en: 'Cybersecurity, networks and applied AI.',
+    fr: 'Cybersécurité, réseaux et IA appliquée.',
   },
   positioning: {
     en: 'Computer Science at EPFL · Engineering · AI · Business Transformation',
     fr: 'Informatique à l’EPFL · Ingénierie · IA · Transformation des entreprises',
   },
   introduction: {
-    en: 'I see technology from three perspectives: as a developer who builds it, a project manager who implements it, and an entrepreneur who depends on it. I am drawn to work where technology creates meaningful change and delivers results people can see.',
-    fr: 'Je vois la technologie sous trois angles : celui du développeur qui la construit, du chef de projet qui la met en place et de l’entrepreneur qui en dépend. Ce qui m’attire, ce sont les projets où la technologie change vraiment les choses et produit des résultats que l’on peut voir.',
+    en: 'MSc Computer Science student at EPFL with more than two years of professional experience, from startups to large organisations. Creative, agile, flexible and resilient, I combine cybersecurity, networking and AI literacy to automate processes and make better use of data. I am looking for projects where technology concretely changes how people work and produces visible results.',
+    fr: 'Étudiant en Master d’informatique à l’EPFL, avec plus de 2 ans d’expérience professionnelle, de la startup aux grandes structures. Créatif, agile, flexible et résilient, j’associe cybersécurité, réseaux et maîtrise des usages de l’IA (AI literacy) pour automatiser les processus et valoriser les données. Je recherche des projets où la technologie transforme concrètement les usages et produit des résultats visibles.',
   },
 
-  /** The three perspectives shown in the homepage composition. */
+  /** The three roles shown in the homepage composition, each with where it was held. */
   perspectives: [
-    { en: 'Developer', fr: 'Développeur', verbEn: 'builds', verbFr: 'construit' },
-    { en: 'Project manager', fr: 'Chef de projet', verbEn: 'implements', verbFr: 'met en place' },
-    { en: 'Entrepreneur', fr: 'Entrepreneur', verbEn: 'depends on', verbFr: 'dépend de' },
+    { en: 'Developer', fr: 'Développeur', whereEn: 'Youloop', whereFr: 'Youloop' },
+    { en: 'IT project manager', fr: 'Gestionnaire de projet informatique', whereEn: 'City of Lausanne', whereFr: 'Ville de Lausanne' },
+    { en: 'Co-founder', fr: 'Cofondateur', whereEn: 'sstnettoyage', whereFr: 'sstnettoyage' },
   ],
 
   /**
