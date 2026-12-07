@@ -24,7 +24,11 @@ website:
 
 logo: null
 logoTone: dark        # the Youloop logo is fluorescent yellow, made for dark backgrounds
-cover: null
+cover:
+  src: experiences/youloop/cover.jpg
+  alt: { en: The Youloop app, fr: L’application Youloop }
+  credit: Youloop
+  position: 50% 30%
 artwork: marketplace
 
 opening:
